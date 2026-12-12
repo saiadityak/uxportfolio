@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>On-Device Image Quality Detection · Sai Aditya Kuppili</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1' fill='%23F7F8FA'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -31,7 +34,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -43,7 +46,7 @@ body {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 18px;
   background: rgba(0,0,0,0.07); border: 1px solid rgba(0,0,0,0.12);
-  border-radius: 100px; color: #0d0d0d;
+  border-radius: 100px; color: #090C12;
   font-size: 14px; font-weight: 500; text-decoration: none;
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   transition: background 0.2s, border-color 0.2s, transform 0.15s; cursor: pointer;
@@ -51,16 +54,16 @@ body {
 .back-btn:hover { background: rgba(0,0,0,0.13); border-color: rgba(0,0,0,0.22); transform: translateX(-2px); }
 .back-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-.serif { font-family: 'Instrument Serif', Georgia, serif; }
+.serif { font-family: var(--font-display); }
 .mono  { font-family: 'Geist Mono', 'Courier New', monospace; }
 
 .eyebrow {
-  font-family: 'Geist Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
 }
 h1.title {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--font-display);
   font-size: clamp(32px, 5vw, 52px); font-weight: 400;
   line-height: 1.1; letter-spacing: -0.015em; color: var(--text); margin-bottom: 20px;
 }
@@ -69,7 +72,7 @@ h1.title {
   max-width: 620px; margin-bottom: 36px;
 }
 h2.section-title {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--font-display);
   font-size: clamp(22px, 3vw, 30px); font-weight: 400;
   color: var(--text); margin-bottom: 20px; letter-spacing: -0.01em;
 }
@@ -83,7 +86,7 @@ p:last-child { margin-bottom: 0; }
 .hero { margin-bottom: 64px; }
 .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
 .tag {
-  font-family: 'Geist Mono', monospace; font-size: 11px;
+  font-family: var(--font-mono); font-size: 11px;
   letter-spacing: 0.06em; padding: 4px 10px; border-radius: 20px;
   border: 1px solid var(--border); color: var(--muted); background: var(--white);
 }
@@ -97,15 +100,15 @@ p:last-child { margin-bottom: 0; }
 .role-cell { padding: 20px 22px; border-right: 1px solid var(--border); }
 .role-cell:last-child { border-right: none; }
 .role-label {
-  font-family: 'Geist Mono', monospace; font-size: 10px;
+  font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px;
 }
-.role-value { font-family: 'Instrument Serif', serif; font-size: 18px; color: var(--text); }
+.role-value { font-family: var(--font-display); font-size: 18px; color: var(--text); }
 
 /* Pain grid */
 .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 40px; }
 .pain-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 20px; }
-.pain-num { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--muted2); margin-bottom: 8px; }
+.pain-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted2); margin-bottom: 8px; }
 .pain-text { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 0; }
 
 /* Tables */
@@ -116,7 +119,7 @@ p:last-child { margin-bottom: 0; }
 }
 .data-table thead tr { background: var(--surface); }
 .data-table th {
-  font-family: 'Geist Mono', monospace; font-size: 10px;
+  font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
   padding: 12px 16px; text-align: left; font-weight: 500; border-bottom: 1px solid var(--border);
 }
@@ -144,7 +147,7 @@ p:last-child { margin-bottom: 0; }
 .img-frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .img-frame img { width: 100%; display: block; }
 .img-caption {
-  font-family: 'Geist Mono', monospace; font-size: 10px;
+  font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.06em; color: var(--muted2); text-align: center; margin-top: 8px;
 }
 
@@ -154,9 +157,9 @@ p:last-child { margin-bottom: 0; }
   background: var(--white); border: 1px solid var(--border);
   border-radius: 10px; padding: 20px 20px 22px; position: relative;
 }
-.quote-mark { font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; color: var(--border); margin-bottom: 8px; display: block; }
-.quote-text { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 15px; color: var(--text-2); line-height: 1.55; margin: 0; }
-.quote-attr { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--muted2); margin-top: 10px; margin-bottom: 0; }
+.quote-mark { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--border); margin-bottom: 8px; display: block; }
+.quote-text { font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--text-2); line-height: 1.55; margin: 0; }
+.quote-attr { font-family: var(--font-mono); font-size: 10px; color: var(--muted2); margin-top: 10px; margin-bottom: 0; }
 
 /* Callout */
 .callout {
@@ -170,7 +173,7 @@ p:last-child { margin-bottom: 0; }
 /* Stat row */
 .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; }
 .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px 20px 22px; text-align: center; }
-.stat-big { font-family: 'Instrument Serif', serif; font-size: 36px; line-height: 1; margin-bottom: 6px; }
+.stat-big { font-family: var(--font-display); font-size: 36px; line-height: 1; margin-bottom: 6px; }
 .stat-big.green  { color: var(--new); }
 .stat-big.red    { color: var(--old); }
 .stat-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
@@ -179,7 +182,7 @@ p:last-child { margin-bottom: 0; }
 .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
 .impact-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
 .impact-icon { font-size: 20px; margin-bottom: 10px; }
-.impact-value { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--text); line-height: 1; margin-bottom: 6px; }
+.impact-value { font-family: var(--font-display); font-size: 28px; color: var(--text); line-height: 1; margin-bottom: 6px; }
 .impact-value.green { color: var(--new); }
 .impact-value.red { color: var(--old); }
 .impact-desc { font-size: 12px; color: var(--muted); line-height: 1.4; margin: 0; }
@@ -190,13 +193,13 @@ p:last-child { margin-bottom: 0; }
   border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; font-size: 13px;
 }
 .calc-box .calc-title {
-  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--muted2); margin-bottom: 14px;
 }
 .calc-line { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--border-light); gap: 16px; }
 .calc-line:last-child { border-bottom: none; }
 .calc-label { color: var(--text-2); flex: 1; }
-.calc-value { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.calc-value { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); white-space: nowrap; }
 .calc-line.total .calc-label { color: var(--new); font-weight: 600; }
 .calc-line.total .calc-value { color: var(--new); font-size: 14px; font-weight: 600; }
 
@@ -215,7 +218,7 @@ p:last-child { margin-bottom: 0; }
 }
 .tradeoff-label { font-size: 14px; font-weight: 600; flex: 1; }
 .tradeoff-vs {
-  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
   color: var(--muted); background: var(--surface); padding: 3px 9px;
   border-radius: 20px; border: 1px solid var(--border);
 }
@@ -245,7 +248,7 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--border);
 }
 .compare-badge {
-  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
   text-transform: uppercase; padding: 3px 8px; border-radius: 4px; font-weight: 500;
 }
 .compare-badge.old { background: var(--old-bg); color: var(--old); border: 1px solid var(--old-border); }
@@ -267,7 +270,7 @@ p:last-child { margin-bottom: 0; }
   border-radius: 12px; padding: 28px; margin-bottom: 28px;
 }
 .annotation-wrap h3 {
-  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--muted2); margin-bottom: 20px;
 }
 .annotation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -290,7 +293,7 @@ p:last-child { margin-bottom: 0; }
 /* Error type taxonomy */
 .error-type-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 28px; }
 .error-type-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
-.error-type-label { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
+.error-type-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
 .error-type-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 .error-type-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0; }
 .error-badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-bottom: 8px; }
@@ -300,7 +303,7 @@ p:last-child { margin-bottom: 0; }
 
 /* Flow diagram */
 .flow-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 28px; }
-.flow-wrap h3 { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 20px; }
+.flow-wrap h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 20px; }
 .flow-row { display: flex; align-items: flex-start; gap: 0; }
 .flow-step { display: flex; flex-direction: column; align-items: center; flex: 1; }
 .flow-node {
@@ -311,7 +314,7 @@ p:last-child { margin-bottom: 0; }
 .flow-node.highlight { background: var(--new-bg); border-color: var(--new-border); color: var(--new); font-weight: 600; }
 .flow-node.warn { background: var(--old-bg); border-color: var(--old-border); color: var(--old); }
 .flow-arrow { display: flex; align-items: center; padding: 0 6px; padding-top: 14px; color: var(--muted2); font-size: 14px; flex-shrink: 0; }
-.flow-label { font-family: 'Geist Mono', monospace; font-size: 9px; color: var(--muted2); margin-top: 6px; text-align: center; letter-spacing: 0.05em; }
+.flow-label { font-family: var(--font-mono); font-size: 9px; color: var(--muted2); margin-top: 6px; text-align: center; letter-spacing: 0.05em; }
 
 /* Adoption quotes */
 .adoption-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
@@ -321,7 +324,7 @@ p:last-child { margin-bottom: 0; }
   margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
 }
-.cs-footer-name { font-family: 'Instrument Serif', serif; font-size: 18px; }
+.cs-footer-name { font-family: var(--font-display); font-size: 18px; }
 .cs-footer-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .cs-footer-links { display: flex; gap: 12px; }
 .cs-footer-links a {
@@ -373,12 +376,383 @@ p:last-child { margin-bottom: 0; }
   .img-row.cols-3 { grid-template-columns: 1fr; }
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODERN STUDIO DESIGN SYSTEM OVERRIDE (Synced with Portfolio Homepage)
+   Nordic Porcelain · Deep Obsidian · Signal Cobalt · Studio Emerald
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --bg:           #F6F8FB;
+  --white:        #FFFFFF;
+  --surface:      #EDF1F7;
+  --border:       rgba(15, 23, 42, 0.09);
+  --border-light: rgba(15, 23, 42, 0.055);
+  --text:         #0B0F19;
+  --text-2:       #334155;
+  --muted:        #5A667A;
+  --muted2:       #8592A6;
+
+  --accent:        #2563EB;
+  --accent-bg:     #EFF6FF;
+  --accent-border: #BFDBFE;
+
+  --new:          #059669;
+  --new-bg:       #ECFDF5;
+  --new-border:   #A7F3D0;
+  --green:        #059669;
+  --green-bg:     #ECFDF5;
+  --green-border: #A7F3D0;
+
+  --old:          #DC2626;
+  --old-bg:       #FEF2F2;
+  --old-border:   #FECACA;
+  --red:          #DC2626;
+  --red-bg:       #FEF2F2;
+  --red-border:   #FECACA;
+
+  --yellow:        #D97706;
+  --yellow-bg:     #FFFBEB;
+  --yellow-border: #FDE68A;
+  --blue:          #2563EB;
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --glass-bg:     rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(15, 23, 42, 0.12);
+  --shadow-card:  0 2px 12px rgba(15, 23, 42, 0.045);
+  --shadow-hover: 0 14px 36px rgba(15, 23, 42, 0.085);
+}
+
+[data-theme="dark"] {
+  --bg:           #080A0F;
+  --white:        #10141D;
+  --surface:      #181E2B;
+  --border:       rgba(226, 232, 240, 0.10);
+  --border-light: rgba(226, 232, 240, 0.06);
+  --text:         #F1F5F9;
+  --text-2:       #CBD5E1;
+  --muted:        #8B98B0;
+  --muted2:       #5F6D85;
+
+  --accent:        #3B82F6;
+  --accent-bg:     rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(59, 130, 246, 0.30);
+
+  --new:          #34D399;
+  --new-bg:       rgba(52, 211, 153, 0.12);
+  --new-border:   rgba(52, 211, 153, 0.28);
+  --green:        #34D399;
+  --green-bg:     rgba(52, 211, 153, 0.12);
+  --green-border: rgba(52, 211, 153, 0.28);
+
+  --old:          #F87171;
+  --old-bg:       rgba(248, 113, 113, 0.12);
+  --old-border:   rgba(248, 113, 113, 0.28);
+  --red:          #F87171;
+  --red-bg:       rgba(248, 113, 113, 0.12);
+  --red-border:   rgba(248, 113, 113, 0.28);
+
+  --yellow:        #FBBF24;
+  --yellow-bg:     rgba(251, 191, 36, 0.12);
+  --yellow-border: rgba(251, 191, 36, 0.28);
+  --blue:          #60A5FA;
+
+  --glass-bg:     rgba(16, 20, 29, 0.84);
+  --glass-border: rgba(226, 232, 240, 0.14);
+  --shadow-card:  0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+html { scroll-behavior: smooth; background: var(--bg); }
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Reading Progress Hairline */
+.cs-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 1100;
+  transition: width 0.08s linear;
+}
+
+/* Upgraded Floating Controls (Back + Theme Toggle) */
+.back-btn {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+.back-btn:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateX(-2px) !important;
+}
+
+.cs-theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cs-theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.cs-theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .cs-theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .cs-theme-toggle .icon-sun { display: block; }
+
+/* New-Age Display & Mono Typography */
+h1.title, h2.section-title, .serif, .role-value, .stat-big, .impact-value, .persona-name, .cs-footer-name, .quote-text {
+  font-family: var(--font-display) !important;
+}
+h1.title {
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.06 !important;
+  color: var(--text) !important;
+}
+h1.title span, h1.title em {
+  font-style: normal !important;
+  color: var(--accent) !important;
+}
+h2.section-title {
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.14 !important;
+}
+.role-value {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+.stat-big, .impact-value {
+  font-weight: 700 !important;
+  letter-spacing: -0.032em !important;
+  font-variant-numeric: tabular-nums;
+}
+.persona-name, .cs-footer-name {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+.quote-text {
+  font-style: normal !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+.eyebrow, .section-num, .meta-pill, .role-label, .decision-chip, .img-caption, .tag, .badge {
+  font-family: var(--font-mono) !important;
+}
+.eyebrow, .section-num {
+  color: var(--accent) !important;
+}
+
+/* Refined Card Surfaces & Elevated Depth */
+.role-strip, .tradeoff-card, .impact-card, .stat-card, .reco-card, .finding-card, .quote-card, .pain-card, .principle-card, .decision-card, .tier-card, .callout {
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.tradeoff-card:hover, .impact-card:hover, .reco-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Bespoke Architectural SVG Icon Containers */
+.tradeoff-icon {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: var(--accent-bg) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.impact-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  background: var(--accent-bg) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 14px !important;
+}
+
+.reco-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: var(--accent-bg) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+}
+
+.ui-ico { display: block; flex-shrink: 0; }
+.ui-ico-sm { display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+
+.callout-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  vertical-align: -5px;
+  margin-right: 8px;
+}
+.callout-ico--warn {
+  background: var(--yellow-bg);
+  color: var(--yellow);
+}
+.callout-ico--danger {
+  background: var(--old-bg);
+  color: var(--old);
+}
+
+.flow-ico {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-right: 5px;
+}
+.flow-node {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 58px !important;
+  white-space: nowrap;
+}
+
+.ann-icon, .ci-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.decision-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+.decision-chip .ui-ico-sm {
+  color: var(--new);
+  vertical-align: 0;
+}
+
+.ui-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.ui-dot--green { background: #10B981; }
+.ui-dot--amber { background: #F59E0B; }
+.ui-dot--red   { background: #EF4444; }
+
+.req-star {
+  color: var(--old);
+  font-weight: 700;
+}
+
+/* Dark-Mode Fixes for Callouts, Pills & Note Banners */
+[data-theme="dark"] .callout,
+[data-theme="dark"] .note-box,
+[data-theme="dark"] .placeholder-note,
+[data-theme="dark"] .author-note {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+}
+[data-theme="dark"] .cs-footer,
+[data-theme="dark"] footer {
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .hero-meta span,
+[data-theme="dark"] .meta-pill {
+  background: var(--white) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+}
+[data-theme="dark"] img {
+  border-color: var(--border);
+}
+
+@media (max-width: 768px) {
+  .cs-theme-toggle { top: 18px; right: 16px; width: 36px; height: 36px; }
+}
+
 </style>
 </head>
 <body>
+<div class="cs-progress-bar" id="cs-progress-bar" aria-hidden="true"></div>
+<button class="cs-theme-toggle" id="cs-theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+  <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+
 <div class="page">
 
-<a class="back-btn" onclick="history.back()" href="#">
+<a class="back-btn" onclick="if(document.referrer){history.back();return false;}" href="index.html">
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M10 13L5 8l5-5"/>
   </svg>
@@ -432,7 +806,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <p>The integrity of the entire compliance program rested on image quality. A blurry shot, a closed cooler door, or a photo taken from a bad angle produced useless data — and in some cases, actively misleading compliance scores. When a rep submitted a "Picture of Picture" (photographing a previous visit's printout instead of the actual shelf), it was an act of fraud that cost brands real money.</p>
 
   <div class="callout">
-    <p>⚠️ <strong>Scale context:</strong> The field force averaged <strong>600+ reps</strong> across active markets, each visiting <strong>12–18 outlets per day</strong>. At that scale, a 15% bad-image rate translated to <strong>thousands of rejections per week</strong> — each requiring human review, re-visit scheduling, and client communication overhead.</p>
+    <p><span class="callout-ico callout-ico--warn"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><strong>Scale context:</strong> The field force averaged <strong>600+ reps</strong> across active markets, each visiting <strong>12–18 outlets per day</strong>. At that scale, a 15% bad-image rate translated to <strong>thousands of rejections per week</strong> — each requiring human review, re-visit scheduling, and client communication overhead.</p>
   </div>
 </div>
 
@@ -472,7 +846,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   </div>
 
   <div class="callout" style="border-left-color: var(--old);">
-    <p>🔴 <strong>The core insight:</strong> The rejection happened at the wrong end of the process. Moving quality enforcement from back-office review to the point of capture — in the rep's hands, while they were still standing in front of the cooler — was the only way to make retakes possible without added cost.</p>
+    <p><span class="callout-ico callout-ico--danger"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><strong>The core insight:</strong> The rejection happened at the wrong end of the process. Moving quality enforcement from back-office review to the point of capture — in the rep's hands, while they were still standing in front of the cooler — was the only way to make retakes possible without added cost.</p>
   </div>
 </div>
 
@@ -529,38 +903,38 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="annotation-block">
         <div class="ann-head">Finding → Decision</div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text"><strong>Finding:</strong> 38% of rejections were correctable Operator Errors (bad angle, blur, closed door). Zero retake opportunity existed because reps had already left the outlet.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text"><strong>Decision:</strong> Move quality enforcement to point-of-capture on-device. Sub-2-second feedback window is the only design that enables real-time retake.</span>
         </div>
         <div class="ann-row problem" style="margin-top:8px;">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text"><strong>Finding:</strong> 63% of reps in screen recordings submitted without reviewing the image. No visual checkpoint existed.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text"><strong>Decision:</strong> Error sheet interrupts the flow before submission — not as a block, but as an explicit conscious-choice gate. Both buttons require deliberate action.</span>
         </div>
       </div>
       <div class="annotation-block">
         <div class="ann-head">Finding → Decision</div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text"><strong>Finding:</strong> QC tool and mobile app used different error labels. Escalation conversations broke down because reps and reviewers used different vocabulary.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text"><strong>Decision:</strong> Mobile error labels map 1:1 to QC tool taxonomy. Shared vocabulary is a system coherence requirement, not a content preference.</span>
         </div>
         <div class="ann-row problem" style="margin-top:8px;">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text"><strong>Finding:</strong> Field reps operate in signal-poor environments (refrigeration sections, basements, rural markets). Server-round-trip detection would silently fail offline.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text"><strong>Decision:</strong> Correctables detected on-device; fraud/scene classification handled server-side on upload. The gate must work regardless of connectivity.</span>
         </div>
       </div>
@@ -600,38 +974,38 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="annotation-block">
         <div class="ann-head">What the Back-Office Was Seeing</div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">~38% of rejections were Operator Errors — correctable if the rep had known at capture time. Zero retake opportunity existed in the current flow.</span>
         </div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">"Picture of Picture" violations accounted for a disproportionate share of fraud-related compliance disputes with enterprise clients — yet detecting them required manual pixel-level inspection.</span>
         </div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">The "Is Usable?" binary at the end of the QC form (see desktop tool screenshot) was the only output of an hours-long review process — a one-bit answer to a nuanced problem.</span>
         </div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">Multiple error types could co-exist on a single image (e.g. "Closed Door" + "Bad Angle" + "Too Dark"), but QC tooling did not surface all flags together in an actionable way.</span>
         </div>
       </div>
       <div class="annotation-block">
         <div class="ann-head">What the System Needed to Communicate</div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">Surface all applicable error flags simultaneously, not sequentially, so the rep sees the full picture in a single glance.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">Distinguish between "you can fix this right now" and "this may be an environment issue" — different calls to action for different error types.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">Make the Ignore / Retake decision require intentional effort — not a passive dismiss. The rep should consciously choose to submit a flagged image.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">Log all detections and rep decisions server-side — creating an audit trail that supports fraud investigation and model training simultaneously.</span>
         </div>
       </div>
@@ -652,32 +1026,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <h3>Quality Gate — Execution Flow (After Shutter)</h3>
     <div class="flow-row">
       <div class="flow-step">
-        <div class="flow-node">📸 Image Captured<br><span style="font-size:10px; font-weight:400; color:var(--muted);">Camera shutter fires</span></div>
+        <div class="flow-node"><span class="flow-ico"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Image Captured<br><span style="font-size:10px; font-weight:400; color:var(--muted);">Camera shutter fires</span></div>
         <div class="flow-label">CAPTURE</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
-        <div class="flow-node highlight">⚙️ On-Device ML<br><span style="font-size:10px; font-weight:400;">Quality inference &lt; 1.8s</span></div>
+        <div class="flow-node highlight"><span class="flow-ico"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span>On-Device ML<br><span style="font-size:10px; font-weight:400;">Quality inference &lt; 1.8s</span></div>
         <div class="flow-label">DETECT</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
-        <div class="flow-node">🔎 Flags Aggregated<br><span style="font-size:10px; font-weight:400; color:var(--muted);">Error types grouped</span></div>
+        <div class="flow-node"><span class="flow-ico"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>Flags Aggregated<br><span style="font-size:10px; font-weight:400; color:var(--muted);">Error types grouped</span></div>
         <div class="flow-label">CLASSIFY</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
-        <div class="flow-node warn">⚠️ Error Sheet Shown<br><span style="font-size:10px; font-weight:400;">If any flags fired</span></div>
+        <div class="flow-node warn"><span class="flow-ico"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>Error Sheet Shown<br><span style="font-size:10px; font-weight:400;">If any flags fired</span></div>
         <div class="flow-label">INFORM</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
-        <div class="flow-node">Rep Decision<br><span style="font-size:10px; font-weight:400; color:var(--muted);">Retake or Ignore Error</span></div>
+        <div class="flow-node"><span><span class="flow-ico"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>Rep Decision</span><br><span style="font-size:10px; font-weight:400; color:var(--muted);">Retake or Ignore Error</span></div>
         <div class="flow-label">DECIDE</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
-        <div class="flow-node highlight">☁️ Upload + Audit Log<br><span style="font-size:10px; font-weight:400;">Decision recorded server-side</span></div>
+        <div class="flow-node highlight"><span class="flow-ico"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>Upload + Audit Log<br><span style="font-size:10px; font-weight:400;">Decision recorded server-side</span></div>
         <div class="flow-label">SUBMIT</div>
       </div>
     </div>
@@ -703,7 +1077,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <p class="img-caption">On-device error sheet shown immediately after capture. All 8 detected flags are listed simultaneously. The captured image is visible behind the sheet. Rep chooses to retake or ignore — decision is logged either way.</p>
 
   <div class="callout" style="border-left-color: var(--yellow);">
-    <p>💡 <strong>Design implication from the QC tool analysis:</strong> The back-office taxonomy was comprehensive and well-categorised — 25 named error types across visual quality, scene composition, and content validity dimensions. This existing taxonomy became the direct source of truth for which flags the on-device system needed to detect and surface. We didn't invent a new language; we moved an existing expert vocabulary to the point of capture.</p>
+    <p><span class="callout-ico"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><strong>Design implication from the QC tool analysis:</strong> The back-office taxonomy was comprehensive and well-categorised — 25 named error types across visual quality, scene composition, and content validity dimensions. This existing taxonomy became the direct source of truth for which flags the on-device system needed to detect and surface. We didn't invent a new language; we moved an existing expert vocabulary to the point of capture.</p>
   </div>
 </div>
 
@@ -719,7 +1093,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
     <div class="tradeoff-card">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">⚠️</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
         <span class="tradeoff-label">Show All Errors at Once vs. One-at-a-Time Progressive Disclosure</span>
         <span class="tradeoff-vs">Completeness vs. Cognitive load</span>
         <span class="tradeoff-chevron">▾</span>
@@ -728,13 +1102,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <p>An early prototype surfaced errors one at a time — "fix this, then see the next issue." The intent was to reduce overwhelm. In field testing, reps hated it. They retook the image after fixing one issue, only to be told there was another. It felt like a hidden-ball trick, and several reps abandoned the retake flow entirely after two rounds.</p>
         <p><strong>Decision:</strong> All detected errors are surfaced simultaneously in a single scrollable sheet, displayed as a list of warning items with consistent triangular caution icons. Reps can see the full picture at once — eight flags is a lot, but it's honest. The sheet header ("The image you captured has the following errors:") frames it neutrally, not as an accusation.</p>
         <p>This also gave back-office context: when a rep chose "Ignore Error" on a multi-flag image, the full list was logged. Reviewers could see what was knowingly bypassed, enabling smarter audit targeting.</p>
-        <div class="decision-chip">✓ Full error list shown · Simultaneous display · Scroll for overflow · All flags logged</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full error list shown · Simultaneous display · Scroll for overflow · All flags logged</div>
       </div>
     </div>
 
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🔁</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
         <span class="tradeoff-label">Two-Button Decision — "Ignore Error" vs. "Retake Image"</span>
         <span class="tradeoff-vs">Rep autonomy vs. Error elimination</span>
         <span class="tradeoff-chevron">▾</span>
@@ -743,13 +1117,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <p>A hard block — preventing submission when errors were detected — was considered and rejected for several reasons. Some error flags represent genuine field conditions the rep cannot control: a legitimately empty cooler triggers "Empty Coolers/Shelves," and a mandatory retake would penalise the rep for accurate documentation. Absolute blocks also breed workarounds.</p>
         <p><strong>Decision:</strong> Both options are presented with equal visual weight — both rendered in the same red/coral colour with no visual hierarchy between them. This was intentional. We wanted the rep to read both options before acting, not default-tap the rightmost button. The choice requires conscious selection, and the decision is recorded either way.</p>
         <p>For the specific case of "Picture of Picture" — a fraud signal — the system flags it identically to other errors in the UI, but the server-side logic routes it to a dedicated fraud audit queue regardless of which button the rep taps. The UI stays neutral; the backend consequence is not.</p>
-        <div class="decision-chip">✓ No hard block · Equal-weight buttons · Conscious choice required · Fraud flagged server-side regardless</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No hard block · Equal-weight buttons · Conscious choice required · Fraud flagged server-side regardless</div>
       </div>
     </div>
 
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🖼️</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
         <span class="tradeoff-label">Show Captured Image Behind the Error Sheet vs. Clean Modal</span>
         <span class="tradeoff-vs">Context while deciding vs. Distraction-free focus</span>
         <span class="tradeoff-chevron">▾</span>
@@ -757,13 +1131,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>An early version used a full-screen modal with a neutral grey background. Reps in testing frequently asked "which image is this for?" — especially during sequences where multiple images were captured before the error sheet appeared. Without seeing the image, the error list felt abstract.</p>
         <p><strong>Decision:</strong> The error sheet is displayed as a partial-screen bottom sheet overlaying the captured image. The rep can see what image triggered the flags — "Captured from Bad Angle" is immediately interpretable when you can see the photo it refers to. The overlay preserves spatial context without requiring the rep to navigate away to check.</p>
-        <div class="decision-chip">✓ Image visible behind sheet · Bottom-sheet overlay pattern · Context preserved</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Image visible behind sheet · Bottom-sheet overlay pattern · Context preserved</div>
       </div>
     </div>
 
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🧭</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
         <span class="tradeoff-label">On-Device Inference vs. Server-Round-Trip for Detection</span>
         <span class="tradeoff-vs">Latency vs. Model accuracy ceiling</span>
         <span class="tradeoff-chevron">▾</span>
@@ -771,13 +1145,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>A server-side detection approach would have allowed heavier models and easier updates, but introduced a critical dependency: network connectivity. Field reps often operate in basement retail environments, refrigeration sections with poor signal, and rural markets with unreliable data. A detection system that silently failed when offline would have been worse than no system at all.</p>
         <p><strong>Decision:</strong> Core quality detectors — angle, blur, overlap, scene completeness, brightness — run on-device using a quantised lightweight model deployable via the standard app update mechanism. Server-side models handle the heavier classification tasks (scene type validation, PoP detection) asynchronously on upload, with results feeding the back-office audit queue rather than blocking the rep. The on-device gate addresses the correctables; the server gate addresses the fraud signals.</p>
-        <div class="decision-chip">✓ On-device for correctables · Server-side for fraud/scene · Offline-resilient architecture</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>On-device for correctables · Server-side for fraud/scene · Offline-resilient architecture</div>
       </div>
     </div>
 
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">📋</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
         <span class="tradeoff-label">Unified Error Language Bridging Mobile UI and QC Back-Office</span>
         <span class="tradeoff-vs">Consistency vs. Simplification for mobile</span>
         <span class="tradeoff-chevron">▾</span>
@@ -785,7 +1159,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>When a rep tapped "Ignore Error" and the image went through to back-office review, the reviewer saw the same error flag names the rep had been shown. This was a deliberate consistency choice. In early builds, we used simplified rep-facing labels ("Photo is Blurry") and technical QC labels ("Image Blur") — and the disconnect caused confusion in escalation conversations.</p>
         <p><strong>Decision:</strong> The mobile error labels match the QC tool taxonomy exactly: "Captured from Bad Angle," "Not Enough Overlap," "Multiple Disconnected POS in one Scene." Reps learning the terms on mobile become fluent in the same vocabulary the backend team uses — reducing friction in supervisor coaching, rep feedback, and client audit discussions. Terminology alignment was a system design choice, not just a content choice.</p>
-        <div class="decision-chip">✓ Same error labels mobile ↔ QC tool · Shared vocabulary · Audit trail coherence</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Same error labels mobile ↔ QC tool · Shared vocabulary · Audit trail coherence</div>
       </div>
     </div>
 
@@ -806,13 +1180,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <span class="compare-title">Rejection Loop — Post-Capture, Back-Office QC</span>
       </div>
       <div class="compare-body">
-        <div class="compare-item"><span class="ci-icon">✕</span>Rep captures image → submits → leaves outlet</div>
-        <div class="compare-item"><span class="ci-icon">✕</span>QC team reviews hours or days later on desktop tool</div>
-        <div class="compare-item"><span class="ci-icon">✕</span>Rejects flagged with error checkboxes — no rep notification path</div>
-        <div class="compare-item"><span class="ci-icon">✕</span>Re-visit required: scheduling cost + travel cost + rep time</div>
-        <div class="compare-item"><span class="ci-icon">✕</span>Fraud (PoP) only detectable via manual image inspection</div>
-        <div class="compare-item"><span class="ci-icon">✕</span>Compliance gap logged; client dashboard shows data hole</div>
-        <div class="compare-item"><span class="ci-icon">✕</span>No audit trail of rep awareness — "didn't know" was always plausible</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>Rep captures image → submits → leaves outlet</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>QC team reviews hours or days later on desktop tool</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>Rejects flagged with error checkboxes — no rep notification path</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>Re-visit required: scheduling cost + travel cost + rep time</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>Fraud (PoP) only detectable via manual image inspection</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>Compliance gap logged; client dashboard shows data hole</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>No audit trail of rep awareness — "didn't know" was always plausible</div>
       </div>
     </div>
     <div class="compare-col new-col">
@@ -821,13 +1195,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <span class="compare-title">Quality Gate — Real-Time, At Point of Capture</span>
       </div>
       <div class="compare-body">
-        <div class="compare-item"><span class="ci-icon">✓</span>Rep captures image → on-device ML fires within 1.8s</div>
-        <div class="compare-item"><span class="ci-icon">✓</span>Error sheet surfaces all flags before rep moves position</div>
-        <div class="compare-item"><span class="ci-icon">✓</span>Rep can retake immediately — no re-visit needed for Operator Errors</div>
-        <div class="compare-item"><span class="ci-icon">✓</span>"Ignore Error" path preserved — no hard blocks for legitimate edge cases</div>
-        <div class="compare-item"><span class="ci-icon">✓</span>PoP and fraud signals flagged server-side on upload regardless of rep decision</div>
-        <div class="compare-item"><span class="ci-icon">✓</span>Every decision (retake / ignore) logged with full error context</div>
-        <div class="compare-item"><span class="ci-icon">✓</span>QC team shifts from reactive triage to targeted audit on flagged ignores</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Rep captures image → on-device ML fires within 1.8s</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Error sheet surfaces all flags before rep moves position</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Rep can retake immediately — no re-visit needed for Operator Errors</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>"Ignore Error" path preserved — no hard blocks for legitimate edge cases</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>PoP and fraud signals flagged server-side on upload regardless of rep decision</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Every decision (retake / ignore) logged with full error context</div>
+        <div class="compare-item"><span class="ci-icon"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>QC team shifts from reactive triage to targeted audit on flagged ignores</div>
       </div>
     </div>
   </div>
@@ -838,30 +1212,30 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="annotation-block">
         <div class="ann-head">Before — Rep Experience</div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">No feedback at capture. Rep assumed the image was fine and moved on. Discovery of a problem came via supervisor call or visit invalidation — often a week later.</span>
         </div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">Rep had no way to know which specific quality dimension failed. "Your image was rejected" was the full feedback received.</span>
         </div>
         <div class="ann-row problem">
-          <span class="ann-icon">✕</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
           <span class="ann-text">Reps who committed fraud (PoP) had no system-level deterrent. The exploit was invisible until manual QC spotted it — if it was spotted at all.</span>
         </div>
       </div>
       <div class="annotation-block">
         <div class="ann-head">After — Rep Experience</div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">Immediate, specific feedback: the error sheet names every issue detected ("Captured from Bad Angle," "Not Enough Overlap") while the cooler is still in front of them.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">One-tap retake keeps them in flow. For honest errors, correction takes under 30 seconds — no re-visit, no supervisor escalation, no data gap.</span>
         </div>
         <div class="ann-row solution">
-          <span class="ann-icon">✓</span>
+          <span class="ann-icon"><svg class="ui-ico-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span class="ann-text">The system's presence — even its visible existence — is a deterrent. Reps know quality is being checked in real-time. PoP violations dropped sharply following rollout communication alone.</span>
         </div>
       </div>
@@ -957,7 +1331,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <div style="background:var(--border); border-radius:3px; height:10px; overflow:hidden;"><div style="width:40%; height:100%; background:var(--new); border-radius:3px;"></div></div>
           </div>
         </div>
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--new); margin-top:6px;">−60% ↓</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--new); margin-top:6px;">−60% ↓</div>
       </div>
 
       <!-- Chart 2: Re-visit events -->
@@ -973,7 +1347,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <div style="background:var(--border); border-radius:3px; height:10px; overflow:hidden;"><div style="width:21%; height:100%; background:var(--new); border-radius:3px;"></div></div>
           </div>
         </div>
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--new); margin-top:6px;">−79% ↓</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--new); margin-top:6px;">−79% ↓</div>
       </div>
 
       <!-- Chart 3: PoP fraud -->
@@ -989,7 +1363,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <div style="background:var(--border); border-radius:3px; height:10px; overflow:hidden;"><div style="width:19%; height:100%; background:var(--new); border-radius:3px;"></div></div>
           </div>
         </div>
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--new); margin-top:6px;">−81% ↓</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--new); margin-top:6px;">−81% ↓</div>
       </div>
 
       <!-- Chart 4: QC triage volume -->
@@ -1005,7 +1379,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <div style="background:var(--border); border-radius:3px; height:10px; overflow:hidden;"><div style="width:28%; height:100%; background:var(--new); border-radius:3px;"></div></div>
           </div>
         </div>
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--new); margin-top:6px;">−72% ↓</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--new); margin-top:6px;">−72% ↓</div>
       </div>
 
       <!-- Chart 5: Retake rate -->
@@ -1021,7 +1395,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <div style="background:var(--border); border-radius:3px; height:10px; overflow:hidden;"><div style="width:64%; height:100%; background:var(--new); border-radius:3px;"></div></div>
           </div>
         </div>
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--new); margin-top:6px;">64% correction rate</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--new); margin-top:6px;">64% correction rate</div>
       </div>
 
       <!-- Chart 6: Compliance completeness -->
@@ -1037,7 +1411,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <div style="background:var(--border); border-radius:3px; height:10px; overflow:hidden;"><div style="width:93.7%; height:100%; background:var(--new); border-radius:3px;"></div></div>
           </div>
         </div>
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--new); margin-top:6px;">+11.3 pp ↑</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--new); margin-top:6px;">+11.3 pp ↑</div>
       </div>
 
     </div>
@@ -1048,24 +1422,24 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <p class="eyebrow" style="margin-bottom:12px;">Post-Launch KPI Monitoring — 90-Day Window</p>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
       <div style="background:var(--white); border:1px solid var(--border); border-radius:10px; padding:16px 18px;">
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Image Rejection Rate</div>
-        <div style="font-family:'Instrument Serif',serif; font-size:28px; color:var(--new); line-height:1; margin-bottom:4px;">6.1%</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Image Rejection Rate</div>
+        <div style="font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em; font-size:28px; color:var(--new); line-height:1; margin-bottom:4px;">6.1%</div>
         <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
           <span style="font-size:11px; background:var(--new-bg); color:var(--new); border:1px solid var(--new-border); border-radius:20px; padding:2px 8px; font-weight:500;">↓ vs 15.2% baseline</span>
         </div>
         <div style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.4;">Tracked weekly from production rejection pipeline. Stable after week 6.</div>
       </div>
       <div style="background:var(--white); border:1px solid var(--border); border-radius:10px; padding:16px 18px;">
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">PoP Fraud Events</div>
-        <div style="font-family:'Instrument Serif',serif; font-size:28px; color:var(--new); line-height:1; margin-bottom:4px;">~9/wk</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">PoP Fraud Events</div>
+        <div style="font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em; font-size:28px; color:var(--new); line-height:1; margin-bottom:4px;">~9/wk</div>
         <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
           <span style="font-size:11px; background:var(--new-bg); color:var(--new); border:1px solid var(--new-border); border-radius:20px; padding:2px 8px; font-weight:500;">↓ vs ~47/wk baseline</span>
         </div>
         <div style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.4;">Server-side fraud audit queue. Drop observed in week 1 following rollout communication.</div>
       </div>
       <div style="background:var(--white); border:1px solid var(--border); border-radius:10px; padding:16px 18px;">
-        <div style="font-family:'Geist Mono',monospace; font-size:10px; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Compliance Completeness</div>
-        <div style="font-family:'Instrument Serif',serif; font-size:28px; color:var(--new); line-height:1; margin-bottom:4px;">93.7%</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Compliance Completeness</div>
+        <div style="font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em; font-size:28px; color:var(--new); line-height:1; margin-bottom:4px;">93.7%</div>
         <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
           <span style="font-size:11px; background:var(--new-bg); color:var(--new); border:1px solid var(--new-border); border-radius:20px; padding:2px 8px; font-weight:500;">+11.3 pp vs 82.4% baseline</span>
         </div>
@@ -1249,22 +1623,22 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   <div class="impact-grid">
     <div class="impact-card">
-      <div class="impact-icon">📸</div>
+      <div class="impact-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
       <div class="impact-value green">−60%</div>
       <p class="impact-desc">drop in image rejection rate — from 15.2% to 6.1% of all submitted images, measured over 90 days post-launch</p>
     </div>
     <div class="impact-card">
-      <div class="impact-icon">🕵️</div>
+      <div class="impact-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
       <div class="impact-value red">−81%</div>
       <p class="impact-desc">reduction in Picture of Picture fraud submissions — from ~47 events/week to ~9 within the first 90-day window</p>
     </div>
     <div class="impact-card">
-      <div class="impact-icon">🔁</div>
+      <div class="impact-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
       <div class="impact-value green">64%</div>
       <p class="impact-desc">of reps retook their image when shown the error sheet — confirming the feedback was actionable and specific enough to drive correction</p>
     </div>
     <div class="impact-card">
-      <div class="impact-icon">📊</div>
+      <div class="impact-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
       <div class="impact-value green">+11.3 pp</div>
       <p class="impact-desc">improvement in outlet compliance data completeness — from 82.4% to 93.7% of outlets producing valid evidence per audit cycle</p>
     </div>
@@ -1331,5 +1705,33 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     observer.observe(el);
   });
 </script>
+
+<script>
+(() => {
+  const htmlEl = document.documentElement;
+  const saved = localStorage.getItem('sk-portfolio-theme');
+  if (saved === 'dark' || saved === 'light') {
+    htmlEl.setAttribute('data-theme', saved);
+  }
+  const btn = document.getElementById('cs-theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('sk-portfolio-theme', next);
+    });
+  }
+  const bar = document.getElementById('cs-progress-bar');
+  if (bar) {
+    const update = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+})();
+</script>
+
 </body>
 </html>
