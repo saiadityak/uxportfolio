@@ -734,6 +734,52 @@ h2.section-title {
   .cs-theme-toggle { top: 18px; right: 16px; width: 36px; height: 36px; }
 }
 
+/* Uniform Mobile Screen Sizing Across Section 4 & Section 6 */
+.img-row,
+.img-row.cols-2,
+.img-row.cols-3,
+.img-row.cols-4 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+.img-row .img-frame {
+  flex: 0 0 256px !important;
+  width: 256px !important;
+  max-width: 100% !important;
+  aspect-ratio: 750 / 1624 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border) !important;
+  background: var(--white) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.img-row .img-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  display: block !important;
+}
+
+@media (max-width: 1120px) {
+  .img-row .img-frame {
+    flex: 0 0 220px !important;
+    width: 220px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .img-row .img-frame {
+    flex: 0 0 min(260px, 100%) !important;
+    width: min(260px, 100%) !important;
+  }
+}
+
 </style>
 </head>
 <body>
