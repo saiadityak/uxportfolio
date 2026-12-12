@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI-First Back-Office Console — Retail Execution Platform · Sai Aditya Kuppili</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1' fill='%23F7F8FA'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -31,7 +34,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -43,7 +46,7 @@ body {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 18px;
   background: rgba(0,0,0,0.07); border: 1px solid rgba(0,0,0,0.12);
-  border-radius: 100px; color: #0d0d0d;
+  border-radius: 100px; color: #090C12;
   font-size: 14px; font-weight: 500; text-decoration: none;
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   transition: background 0.2s, border-color 0.2s, transform 0.15s; cursor: pointer;
@@ -51,16 +54,16 @@ body {
 .back-btn:hover { background: rgba(0,0,0,0.13); border-color: rgba(0,0,0,0.22); transform: translateX(-2px); }
 .back-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-.serif { font-family: 'Instrument Serif', Georgia, serif; }
+.serif { font-family: var(--font-display); }
 .mono  { font-family: 'Geist Mono', 'Courier New', monospace; }
 
 .eyebrow {
-  font-family: 'Geist Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
 }
 h1.title {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--font-display);
   font-size: clamp(32px, 5vw, 52px); font-weight: 400;
   line-height: 1.1; letter-spacing: -0.015em; color: var(--text); margin-bottom: 20px;
 }
@@ -69,7 +72,7 @@ h1.title {
   max-width: 620px; margin-bottom: 36px;
 }
 h2.section-title {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--font-display);
   font-size: clamp(22px, 3vw, 30px); font-weight: 400;
   color: var(--text); margin-bottom: 20px; letter-spacing: -0.01em;
 }
@@ -83,7 +86,7 @@ p:last-child { margin-bottom: 0; }
 .hero { margin-bottom: 64px; }
 .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
 .tag {
-  font-family: 'Geist Mono', monospace; font-size: 11px;
+  font-family: var(--font-mono); font-size: 11px;
   letter-spacing: 0.06em; padding: 4px 10px; border-radius: 20px;
   border: 1px solid var(--border); color: var(--muted); background: var(--white);
 }
@@ -97,15 +100,15 @@ p:last-child { margin-bottom: 0; }
 .role-cell { padding: 20px 22px; border-right: 1px solid var(--border); }
 .role-cell:last-child { border-right: none; }
 .role-label {
-  font-family: 'Geist Mono', monospace; font-size: 10px;
+  font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px;
 }
-.role-value { font-family: 'Instrument Serif', serif; font-size: 18px; color: var(--text); }
+.role-value { font-family: var(--font-display); font-size: 18px; color: var(--text); }
 
 /* Pain grid */
 .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 40px; }
 .pain-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 20px; }
-.pain-num { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--muted2); margin-bottom: 8px; }
+.pain-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted2); margin-bottom: 8px; }
 .pain-text { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 0; }
 
 /* Tables */
@@ -116,7 +119,7 @@ p:last-child { margin-bottom: 0; }
 }
 .data-table thead tr { background: var(--surface); }
 .data-table th {
-  font-family: 'Geist Mono', monospace; font-size: 10px;
+  font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
   padding: 12px 16px; text-align: left; font-weight: 500; border-bottom: 1px solid var(--border);
 }
@@ -145,7 +148,7 @@ p:last-child { margin-bottom: 0; }
 .img-frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .img-frame img { width: 100%; display: block; }
 .img-caption {
-  font-family: 'Geist Mono', monospace; font-size: 10px;
+  font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.06em; color: var(--muted2); text-align: center; margin-top: 8px;
 }
 
@@ -155,9 +158,9 @@ p:last-child { margin-bottom: 0; }
   background: var(--white); border: 1px solid var(--border);
   border-radius: 10px; padding: 20px 20px 22px; position: relative;
 }
-.quote-mark { font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; color: var(--border); margin-bottom: 8px; display: block; }
-.quote-text { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 15px; color: var(--text-2); line-height: 1.55; margin: 0; }
-.quote-attr { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--muted2); margin-top: 10px; margin-bottom: 0; }
+.quote-mark { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--border); margin-bottom: 8px; display: block; }
+.quote-text { font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--text-2); line-height: 1.55; margin: 0; }
+.quote-attr { font-family: var(--font-mono); font-size: 10px; color: var(--muted2); margin-top: 10px; margin-bottom: 0; }
 
 /* Callout */
 .callout {
@@ -171,7 +174,7 @@ p:last-child { margin-bottom: 0; }
 /* Stat row */
 .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; }
 .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px 20px 22px; text-align: center; }
-.stat-big { font-family: 'Instrument Serif', serif; font-size: 36px; line-height: 1; margin-bottom: 6px; }
+.stat-big { font-family: var(--font-display); font-size: 36px; line-height: 1; margin-bottom: 6px; }
 .stat-big.green  { color: var(--new); }
 .stat-big.red    { color: var(--old); }
 .stat-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
@@ -180,7 +183,7 @@ p:last-child { margin-bottom: 0; }
 .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
 .impact-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
 .impact-icon { font-size: 20px; margin-bottom: 10px; }
-.impact-value { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--text); line-height: 1; margin-bottom: 6px; }
+.impact-value { font-family: var(--font-display); font-size: 28px; color: var(--text); line-height: 1; margin-bottom: 6px; }
 .impact-value.green { color: var(--new); }
 .impact-desc { font-size: 12px; color: var(--muted); line-height: 1.4; margin: 0; }
 
@@ -190,13 +193,13 @@ p:last-child { margin-bottom: 0; }
   border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; font-size: 13px;
 }
 .calc-box .calc-title {
-  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--muted2); margin-bottom: 14px;
 }
 .calc-line { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--border-light); gap: 16px; }
 .calc-line:last-child { border-bottom: none; }
 .calc-label { color: var(--text-2); flex: 1; }
-.calc-value { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.calc-value { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); white-space: nowrap; }
 .calc-line.total .calc-label { color: var(--new); font-weight: 600; }
 .calc-line.total .calc-value { color: var(--new); font-size: 14px; font-weight: 600; }
 
@@ -215,7 +218,7 @@ p:last-child { margin-bottom: 0; }
 }
 .tradeoff-label { font-size: 14px; font-weight: 600; flex: 1; }
 .tradeoff-vs {
-  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
   color: var(--muted); background: var(--surface); padding: 3px 9px;
   border-radius: 20px; border: 1px solid var(--border);
 }
@@ -245,7 +248,7 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--border);
 }
 .compare-badge {
-  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
   text-transform: uppercase; padding: 3px 8px; border-radius: 4px; font-weight: 500;
 }
 .compare-badge.old { background: var(--old-bg); color: var(--old); border: 1px solid var(--old-border); }
@@ -267,7 +270,7 @@ p:last-child { margin-bottom: 0; }
   border-radius: 12px; padding: 28px; margin-bottom: 28px;
 }
 .annotation-wrap h3 {
-  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--muted2); margin-bottom: 20px;
 }
 .annotation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -316,7 +319,7 @@ p:last-child { margin-bottom: 0; }
   margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
 }
-.cs-footer-name { font-family: 'Instrument Serif', serif; font-size: 18px; }
+.cs-footer-name { font-family: var(--font-display); font-size: 18px; }
 .cs-footer-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .cs-footer-links { display: flex; gap: 12px; }
 .cs-footer-links a {
@@ -369,17 +372,388 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 .todo{background:#FFFBEB;border:1px dashed #F5A623;border-radius:8px;padding:14px 18px;margin:0 0 20px;font-size:13px;color:#7A5200}
 .todo strong{color:#7A5200}
-.step-num{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted2);margin-bottom:6px}
+.step-num{font-family:var(--font-mono);font-size:11px;color:var(--muted2);margin-bottom:6px}
 .proto-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;margin:0 0 10px}
 .proto-wrap iframe{width:100%;height:720px;border:0;display:block}
-.proto-wrap .proto-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.proto-wrap .proto-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
 .proto-wrap a{color:var(--text);text-decoration:underline}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODERN STUDIO DESIGN SYSTEM OVERRIDE (Synced with Portfolio Homepage)
+   Nordic Porcelain · Deep Obsidian · Signal Cobalt · Studio Emerald
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --bg:           #F6F8FB;
+  --white:        #FFFFFF;
+  --surface:      #EDF1F7;
+  --border:       rgba(15, 23, 42, 0.09);
+  --border-light: rgba(15, 23, 42, 0.055);
+  --text:         #0B0F19;
+  --text-2:       #334155;
+  --muted:        #5A667A;
+  --muted2:       #8592A6;
+
+  --accent:        #2563EB;
+  --accent-bg:     #EFF6FF;
+  --accent-border: #BFDBFE;
+
+  --new:          #059669;
+  --new-bg:       #ECFDF5;
+  --new-border:   #A7F3D0;
+  --green:        #059669;
+  --green-bg:     #ECFDF5;
+  --green-border: #A7F3D0;
+
+  --old:          #DC2626;
+  --old-bg:       #FEF2F2;
+  --old-border:   #FECACA;
+  --red:          #DC2626;
+  --red-bg:       #FEF2F2;
+  --red-border:   #FECACA;
+
+  --yellow:        #D97706;
+  --yellow-bg:     #FFFBEB;
+  --yellow-border: #FDE68A;
+  --blue:          #2563EB;
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --glass-bg:     rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(15, 23, 42, 0.12);
+  --shadow-card:  0 2px 12px rgba(15, 23, 42, 0.045);
+  --shadow-hover: 0 14px 36px rgba(15, 23, 42, 0.085);
+}
+
+[data-theme="dark"] {
+  --bg:           #080A0F;
+  --white:        #10141D;
+  --surface:      #181E2B;
+  --border:       rgba(226, 232, 240, 0.10);
+  --border-light: rgba(226, 232, 240, 0.06);
+  --text:         #F1F5F9;
+  --text-2:       #CBD5E1;
+  --muted:        #8B98B0;
+  --muted2:       #5F6D85;
+
+  --accent:        #3B82F6;
+  --accent-bg:     rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(59, 130, 246, 0.30);
+
+  --new:          #34D399;
+  --new-bg:       rgba(52, 211, 153, 0.12);
+  --new-border:   rgba(52, 211, 153, 0.28);
+  --green:        #34D399;
+  --green-bg:     rgba(52, 211, 153, 0.12);
+  --green-border: rgba(52, 211, 153, 0.28);
+
+  --old:          #F87171;
+  --old-bg:       rgba(248, 113, 113, 0.12);
+  --old-border:   rgba(248, 113, 113, 0.28);
+  --red:          #F87171;
+  --red-bg:       rgba(248, 113, 113, 0.12);
+  --red-border:   rgba(248, 113, 113, 0.28);
+
+  --yellow:        #FBBF24;
+  --yellow-bg:     rgba(251, 191, 36, 0.12);
+  --yellow-border: rgba(251, 191, 36, 0.28);
+  --blue:          #60A5FA;
+
+  --glass-bg:     rgba(16, 20, 29, 0.84);
+  --glass-border: rgba(226, 232, 240, 0.14);
+  --shadow-card:  0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+html { scroll-behavior: smooth; background: var(--bg); }
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Reading Progress Hairline */
+.cs-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 1100;
+  transition: width 0.08s linear;
+}
+
+/* Upgraded Floating Controls (Back + Theme Toggle) */
+.back-btn {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+.back-btn:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateX(-2px) !important;
+}
+
+.cs-theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cs-theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.cs-theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .cs-theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .cs-theme-toggle .icon-sun { display: block; }
+
+/* New-Age Display & Mono Typography */
+h1.title, h2.section-title, .serif, .role-value, .stat-big, .impact-value, .persona-name, .cs-footer-name, .quote-text {
+  font-family: var(--font-display) !important;
+}
+h1.title {
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.06 !important;
+  color: var(--text) !important;
+}
+h1.title span, h1.title em {
+  font-style: normal !important;
+  color: var(--accent) !important;
+}
+h2.section-title {
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.14 !important;
+}
+.role-value {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+.stat-big, .impact-value {
+  font-weight: 700 !important;
+  letter-spacing: -0.032em !important;
+  font-variant-numeric: tabular-nums;
+}
+.persona-name, .cs-footer-name {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+.quote-text {
+  font-style: normal !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+.eyebrow, .section-num, .meta-pill, .role-label, .decision-chip, .img-caption, .tag, .badge {
+  font-family: var(--font-mono) !important;
+}
+.eyebrow, .section-num {
+  color: var(--accent) !important;
+}
+
+/* Refined Card Surfaces & Elevated Depth */
+.role-strip, .tradeoff-card, .impact-card, .stat-card, .reco-card, .finding-card, .quote-card, .pain-card, .principle-card, .decision-card, .tier-card, .callout {
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.tradeoff-card:hover, .impact-card:hover, .reco-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Bespoke Architectural SVG Icon Containers */
+.tradeoff-icon {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: var(--accent-bg) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.impact-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  background: var(--accent-bg) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 14px !important;
+}
+
+.reco-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: var(--accent-bg) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+}
+
+.ui-ico { display: block; flex-shrink: 0; }
+.ui-ico-sm { display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+
+.callout-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  vertical-align: -5px;
+  margin-right: 8px;
+}
+.callout-ico--warn {
+  background: var(--yellow-bg);
+  color: var(--yellow);
+}
+.callout-ico--danger {
+  background: var(--old-bg);
+  color: var(--old);
+}
+
+.flow-ico {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-right: 5px;
+}
+.flow-node {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 58px !important;
+  white-space: nowrap;
+}
+
+.ann-icon, .ci-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.decision-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+.decision-chip .ui-ico-sm {
+  color: var(--new);
+  vertical-align: 0;
+}
+
+.ui-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.ui-dot--green { background: #10B981; }
+.ui-dot--amber { background: #F59E0B; }
+.ui-dot--red   { background: #EF4444; }
+
+.req-star {
+  color: var(--old);
+  font-weight: 700;
+}
+
+/* Dark-Mode Fixes for Callouts, Pills & Note Banners */
+[data-theme="dark"] .callout,
+[data-theme="dark"] .note-box,
+[data-theme="dark"] .placeholder-note,
+[data-theme="dark"] .author-note {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+}
+[data-theme="dark"] .cs-footer,
+[data-theme="dark"] footer {
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .hero-meta span,
+[data-theme="dark"] .meta-pill {
+  background: var(--white) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+}
+[data-theme="dark"] img {
+  border-color: var(--border);
+}
+
+@media (max-width: 768px) {
+  .cs-theme-toggle { top: 18px; right: 16px; width: 36px; height: 36px; }
+}
+
 </style>
 </head>
 <body>
+<div class="cs-progress-bar" id="cs-progress-bar" aria-hidden="true"></div>
+<button class="cs-theme-toggle" id="cs-theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+  <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+
 <div class="page">
 
-<a class="back-btn" onclick="history.back()" href="https://saiadityak.github.io/uxportfolio/">
+<a class="back-btn" onclick="if(document.referrer){history.back();return false;}" href="index.html">
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13L5 8l5-5"/></svg>
   Back
 </a>
@@ -491,7 +865,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
     <div class="tradeoff-card">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">💬</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div>
         <span class="tradeoff-label">Chat first, with a Copilot that only knows the page you are on</span>
         <span class="tradeoff-vs">Breadth vs. trust</span>
         <span class="tradeoff-chevron">▾</span>
@@ -500,12 +874,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <p>The obvious AI move is one global assistant that answers everything. In a back-office tool that is risky: an answer about Programs appearing while you are reviewing claims makes people doubt every answer.</p>
         <p><strong>Decision:</strong> Chat is the main workspace for outcomes ("clone Q3 for Q4"), but every other page carries a Copilot that is scoped to what is on screen. It shows what it is looking at ("Looking at: 1.1 Chiller Compliance") and points to the right page when asked about something else. Chat itself follows the active client and sub-client, so "lowest 5 outlets" always means the outlets in front of you.</p>
         <p>The cost is that people sometimes have to move to another page to ask a different question. I accepted that because a wrong-context answer costs more than one extra click.</p>
-        <div class="decision-chip">✓ Page-scoped Copilot · visible context · Chat for outcomes</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Page-scoped Copilot · visible context · Chat for outcomes</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🛡</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <span class="tradeoff-label">Second approver, no self-approval</span>
         <span class="tradeoff-vs">Speed vs. safety</span>
         <span class="tradeoff-chevron">▾</span>
@@ -514,12 +888,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <p>Some changes reach other people or change scores: target changes, publishing, inviting a client user, restock alerts. In the old platform nothing separated "I decided" from "it happened".</p>
         <p><strong>Decision:</strong> Anything that affects scores, access, or reaches other people goes to Approvals first, and the person who requested it cannot approve it. Risky edits also require a written reason. Approvers see who asked, what changes, and why. Routine, reversible work stays direct, with undo for 24 hours.</p>
         <p>This slows down a small share of actions on purpose. The trade is deliberate: a bulk change that is wrong costs far more than an extra approval.</p>
-        <div class="decision-chip">✓ Approval for score, access and outreach · reason required · undo window</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Approval for score, access and outreach · reason required · undo window</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🔍</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
         <span class="tradeoff-label">Show the change before it happens</span>
         <span class="tradeoff-vs">Confidence vs. an extra step</span>
         <span class="tradeoff-chevron">▾</span>
@@ -528,12 +902,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <p>Chat feels fast, which is exactly why it is dangerous: a one-line command can change many records.</p>
         <p><strong>Decision:</strong> Every change comes back as a card with <em>Before</em> and <em>After</em>, the number of records affected, and a flag when it affects scores. Nothing is applied until the person confirms. Bulk actions get a dry run first. Discard is always next to Apply.</p>
         <p>The same pattern is used in Chat, Clients, Programs and Agents, so people learn it once.</p>
-        <div class="decision-chip">✓ Before/after card · dry run for bulk · Apply and Discard together</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Before/after card · dry run for bulk · Apply and Discard together</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🧭</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
         <span class="tradeoff-label">144 modules down to 10 places, organised by outcome</span>
         <span class="tradeoff-vs">Consolidation vs. discoverability</span>
         <span class="tradeoff-chevron">▾</span>
@@ -542,12 +916,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <p>The legacy menu was a tree of roughly 144 items under seven groups. People had to know the module name to find the task.</p>
         <p><strong>Decision:</strong> The console has ten places: Home, Chat, Agents, Clients, Programs, Review, Planograms, Libraries, Insights and Admin. Survey Review and Claims Review became separate queues because they are different jobs with different rules. Every legacy menu item was mapped to a home, and a command bar plus Chat handle "I know what I want but not where it is".</p>
         <p>Consolidating hides some depth behind tabs inside each place. I kept those inner tabs to one pattern so moving between places feels the same.</p>
-        <div class="decision-chip">✓ 10 places · outcome-based grouping · Survey and Claims Review split</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>10 places · outcome-based grouping · Survey and Claims Review split</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🔐</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <span class="tradeoff-label">Client self-serve with limits that only widen with approval</span>
         <span class="tradeoff-vs">Client autonomy vs. control</span>
         <span class="tradeoff-chevron">▾</span>
@@ -555,12 +929,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>Client brands set up surveys for their own reps. Making them wait for internal review on every survey defeats the purpose. Letting everything through is not safe either.</p>
         <p><strong>Decision:</strong> Each client has guardrails: auto-publish on or off, a maximum outlets-per-survey limit, and an allowed list of scene types. Surveys inside the limits launch themselves. Above the limit they pause and appear in the internal approvals inbox. Changing the guardrails is itself a change that needs a reason and a second approver, and the old limits stay in force until it is approved. The page says so while the request is waiting.</p>
-        <div class="decision-chip">✓ Auto-publish within limits · above limit goes to review · widening needs approval</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Auto-publish within limits · above limit goes to review · widening needs approval</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🔔</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
         <span class="tradeoff-label">From insight to action: Alert → Chat → Approval</span>
         <span class="tradeoff-vs">Short path vs. unsupervised action</span>
         <span class="tradeoff-chevron">▾</span>
@@ -568,12 +942,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>Insights and fixes lived in different places, so a problem was seen in one screen and acted on in another, if at all.</p>
         <p><strong>Decision:</strong> Insights shows alerts found from recent scene data. <strong>Fix in Chat</strong> opens Chat with the alert as context. The AI explains what it found, lists the worst outlets, and drafts the action: restock alerts to the store supervisors. Sending goes to Approvals because it reaches other people. When a different person approves, the alert closes as Resolved. Some alerts end in analysis only, with no change offered, so not every problem becomes an action.</p>
-        <div class="decision-chip">✓ Alert → Chat → Approval · context carried over · alert closes when approved</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Alert → Chat → Approval · context carried over · alert closes when approved</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🚫</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg></div>
         <span class="tradeoff-label">Say no clearly, and offer the safe alternative</span>
         <span class="tradeoff-vs">Helpfulness vs. honesty about limits</span>
         <span class="tradeoff-chevron">▾</span>
@@ -581,12 +955,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>An AI that tries to answer everything invents answers. An AI that refuses without help leaves the user stuck.</p>
         <p><strong>Decision:</strong> Questions unrelated to the product ("what is the weather") get a card saying this console does not handle that, plus three example prompts that do work. Irreversible actions such as deleting a program are blocked in Chat, with a reason and an <strong>Archive instead</strong> button that keeps scores and the audit trail.</p>
-        <div class="decision-chip">✓ Out-of-scope card · blocked delete with archive alternative</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Out-of-scope card · blocked delete with archive alternative</div>
       </div>
     </div>
     <div class="tradeoff-card collapsed">
       <div class="tradeoff-header" onclick="tradeToggle(this)">
-        <div class="tradeoff-icon">🤖</div>
+        <div class="tradeoff-icon"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
         <span class="tradeoff-label">Agents built from a repeated task, tested before they run</span>
         <span class="tradeoff-vs">Automation vs. control</span>
         <span class="tradeoff-chevron">▾</span>
@@ -594,7 +968,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="tradeoff-body">
         <p>Teams repeat the same task weekly, for example auditing products with missing images. Chat can turn that into an agent.</p>
         <p><strong>Decision:</strong> An agent has its own definition (trigger, steps, who it can reach) and its own sample output in a dry run. It can be paused and resumed. Steps that reach other people need approval from a person. Run history keeps what each run changed, with undo.</p>
-        <div class="decision-chip">✓ Per-agent definition · dry run · approval for outreach · run history with undo</div>
+        <div class="decision-chip"><svg class="ui-ico-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Per-agent definition · dry run · approval for outreach · run history with undo</div>
       </div>
     </div>
   </div>
@@ -684,5 +1058,33 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     el.style.opacity = '0'; el.style.animation = 'fadeUp 0.5s ease forwards'; el.style.animationPlayState = 'paused'; observer.observe(el);
   });
 </script>
+
+<script>
+(() => {
+  const htmlEl = document.documentElement;
+  const saved = localStorage.getItem('sk-portfolio-theme');
+  if (saved === 'dark' || saved === 'light') {
+    htmlEl.setAttribute('data-theme', saved);
+  }
+  const btn = document.getElementById('cs-theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('sk-portfolio-theme', next);
+    });
+  }
+  const bar = document.getElementById('cs-progress-bar');
+  if (bar) {
+    const update = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+})();
+</script>
+
 </body>
 </html>
