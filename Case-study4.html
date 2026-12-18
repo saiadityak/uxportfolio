@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>On-Device Image Quality Detection at Capture · Sai Aditya Kuppili</title>
-  <meta name="description" content="5-act storytelling redesign for Case Study 04 (On-Device Image Quality Detection at Capture) preserving all original screenshots in the Porcelain · Cobalt · Emerald design system." />
+  <meta name="description" content="Lead Product Designer case study for On-Device Image Quality Detection at Capture — preserving all original production screens in the Porcelain · Cobalt · Emerald design system." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -38,8 +38,8 @@
       --dark-surface: #0C1018;
       --dark-surface-2: #141A26;
       --dark-ink: #F1F5F9;
-      --dark-muted: rgba(226, 232, 240, 0.72);
-      --dark-subtle: rgba(226, 232, 240, 0.48);
+      --dark-muted: rgba(226, 232, 240, 0.74);
+      --dark-subtle: rgba(226, 232, 240, 0.50);
       --dark-border: rgba(226, 232, 240, 0.11);
 
       --accent: #2563EB;
@@ -109,7 +109,7 @@
       --shadow-lg: 0 32px 86px rgba(0, 0, 0, 0.62);
     }
 
-    /* Subtle paper-grain overlay matching index.html */
+    /* Paper-grain overlay matching index.html */
     .studio-page::before {
       content: "";
       position: fixed;
@@ -141,7 +141,7 @@
     }
     .hero-headline {
       font-family: var(--font-display);
-      font-size: clamp(36px, 5vw, 66px);
+      font-size: clamp(36px, 5vw, 64px);
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.04em;
@@ -289,7 +289,7 @@
       gap: 6px;
     }
 
-    /* Signature Obsidian Device Stage from index.html */
+    /* Signature Obsidian Device Stage */
     .case-stage {
       background: radial-gradient(circle at 50% 0%, #1F2430 0%, var(--stage-bg) 70%);
       border: 1px solid var(--stage-border);
@@ -297,7 +297,7 @@
       padding: 24px 18px;
     }
 
-    /* Signature Dark Editorial Chapter Panel from index.html */
+    /* Signature Dark Editorial Chapter Panel */
     .dark-chapter {
       background: var(--dark-surface);
       border: 1px solid var(--dark-border);
@@ -306,7 +306,7 @@
       box-shadow: var(--shadow-lg);
     }
 
-    /* Desktop Tool Window & Smartphone Device Frames for Original Untouched Images */
+    /* Original Production Device Frames */
     .orig-desktop {
       background: #141821;
       border-radius: 18px;
@@ -331,15 +331,11 @@
       overflow: hidden;
       background: #FFFFFF;
     }
-    .orig-desktop-screen img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .orig-desktop-screen img { width: 100%; height: auto; display: block; }
 
     .orig-phone {
       width: 100%;
-      max-width: 274px;
+      max-width: 280px;
       margin: 0 auto;
       background: #141821;
       border-radius: 34px;
@@ -354,10 +350,40 @@
       overflow: hidden;
       background: #0F131C;
     }
-    .orig-phone-screen img {
+    .orig-phone-screen img { width: 100%; height: auto; display: block; }
+
+    /* Low-Fi Structural Wireframe Schematic (Explicitly schematic — never pretending to replace production UI) */
+    .lofi-wire {
       width: 100%;
-      height: auto;
-      display: block;
+      max-width: 230px;
+      margin: 0 auto;
+      border-radius: 22px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.28);
+      background: #121722;
+      padding: 12px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #CBD5E1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Callout Pin Badge */
+    .pin-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     /* Segmented Tabs */
@@ -388,7 +414,7 @@
       font-weight: 600;
     }
 
-    /* Fullscreen Lightbox Modal */
+    /* Lightbox Modal */
     #lightbox-modal {
       position: fixed;
       inset: 0;
@@ -415,7 +441,6 @@
 </head>
 <body class="m-0 p-0 antialiased">
   <div id="studio-root" class="studio-page" data-theme="light">
-    <!-- Top 2.5px Cobalt Scroll Progress Bar -->
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
     <!-- ============================================================ -->
@@ -435,7 +460,7 @@
         <nav aria-label="Case study acts" class="nav-center hidden lg:flex items-center gap-1">
           <a href="#act-1" class="nav-pill active" data-section="act-1">01 Hook</a>
           <a href="#act-2" class="nav-pill" data-section="act-2">02 Research</a>
-          <a href="#act-3" class="nav-pill" data-section="act-3">03 System &amp; Bets</a>
+          <a href="#act-3" class="nav-pill" data-section="act-3">03 Process &amp; System</a>
           <a href="#act-4" class="nav-pill" data-section="act-4">04 Impact &amp; ROI</a>
           <a href="#act-5" class="nav-pill" data-section="act-5">05 Reflection</a>
         </nav>
@@ -465,11 +490,11 @@
     <main id="top" class="studio-content wrap pb-16">
 
       <!-- ============================================================ -->
-      <!-- ACT 1: THE HOOK — SHIFTING QUALITY LEFT                      -->
+      <!-- ACT 1: THE HOOK — ROLE CLARITY, OWNERSHIP & SYSTEM SHIFT     -->
       <!-- ============================================================ -->
       <section id="act-1" class="pt-12 sm:pt-16 pb-14">
         <div class="mb-5">
-          <span class="eyebrow">04 / 04 &nbsp;·&nbsp; Field Sales SaaS &nbsp;·&nbsp; On-Device ML &amp; Systems UX</span>
+          <span class="eyebrow">04 / 04 &nbsp;·&nbsp; Field Sales SaaS &nbsp;·&nbsp; On-Device ML &amp; Systems Design</span>
         </div>
 
         <h1 class="hero-headline max-w-4xl">
@@ -477,41 +502,60 @@
         </h1>
 
         <p class="mt-5 text-base sm:text-lg max-w-3xl leading-relaxed" style="color: var(--muted);">
-          Designed a sub-2-second on-device quality gate that flags defective cooler photos the moment a field rep hits the shutter—eliminating costly back-office rejection loops and deterring Picture-of-Picture fraud before the rep ever leaves the store.
+          Designed a sub-2-second on-device quality gate that flags defective cooler photos the moment a sales rep hits the shutter—eliminating costly back-office rejection loops and deterring Picture-of-Picture fraud before the rep ever leaves the store.
         </p>
 
-        <!-- Metadata & Role Ledger -->
-        <dl class="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-y-4 gap-x-6 py-5 border-y text-xs" style="border-color: var(--border);">
-          <div>
-            <dt class="eyebrow mb-1">Role</dt>
-            <dd class="font-semibold text-sm" style="color: var(--ink);">Lead Engineer &amp; I-XD</dd>
-          </div>
-          <div>
-            <dt class="eyebrow mb-1">Duration</dt>
-            <dd class="font-semibold text-sm" style="color: var(--ink);">12 Weeks</dd>
-          </div>
-          <div>
-            <dt class="eyebrow mb-1">Platform</dt>
-            <dd class="font-semibold text-sm" style="color: var(--ink);">Android + Desktop QC</dd>
-          </div>
-          <div>
-            <dt class="eyebrow mb-1">Field Scale</dt>
-            <dd class="font-semibold text-sm tabular" style="color: var(--ink);">600+ Reps · 4,800/wk</dd>
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <dt class="eyebrow mb-1">Annual Impact</dt>
-            <dd class="font-semibold text-sm tabular" style="color: var(--impact);">~$1.37M Modeled/Direct</dd>
-          </div>
-        </dl>
+        <!-- Clear Lead Product Designer Role + Personal vs. Team Ownership Matrix -->
+        <div class="mt-8 studio-card p-5 sm:p-6 space-y-5">
+          <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6 pb-5 border-b text-xs" style="border-color: var(--border);">
+            <div>
+              <dt class="eyebrow mb-1">Role</dt>
+              <dd class="font-semibold text-sm" style="color: var(--ink);">Lead Product Designer</dd>
+            </div>
+            <div>
+              <dt class="eyebrow mb-1">Responsibilities</dt>
+              <dd class="font-semibold text-sm" style="color: var(--ink);">UX Strategy · Research · Interaction &amp; Systems Design</dd>
+            </div>
+            <div>
+              <dt class="eyebrow mb-1">Collaboration</dt>
+              <dd class="font-semibold text-sm" style="color: var(--ink);">ML Eng · Product · Android/Backend Eng · QC Ops</dd>
+            </div>
+            <div>
+              <dt class="eyebrow mb-1">Scope &amp; Timeline</dt>
+              <dd class="font-semibold text-sm tabular" style="color: var(--ink);">12 Wks · 600+ Reps · 4,800 Outlets/wk</dd>
+            </div>
+          </dl>
 
-        <!-- HERO OBSIDIAN STAGE: Both Original Untouched Designs Side-by-Side (Before Desktop QC -> After On-Device Gate) -->
-        <div class="mt-8 studio-card p-5 sm:p-7">
+          <!-- Personal vs. Cross-Functional Contribution Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs">
+            <div class="md:col-span-7 studio-subtle p-4 space-y-2" style="border-left: 3px solid var(--accent);">
+              <div class="font-mono-cs font-semibold uppercase tracking-wider" style="color: var(--accent);">What I Personally Owned</div>
+              <ul class="space-y-1.5 list-disc list-inside" style="color: var(--muted);">
+                <li><strong style="color: var(--ink);">Discovery &amp; Framing:</strong> Led 14 rep interviews, 31 screen-recording audits, and 4 QC shadowing sessions to reframe the problem from “UI polish” to shifting the quality boundary left.</li>
+                <li><strong style="color: var(--ink);">25-Error Shared Ontology:</strong> Facilitated 3 cross-functional workshops aligning mobile labels 1:1 with the desktop QC taxonomy.</li>
+                <li><strong style="color: var(--ink);">Interaction Model &amp; ML UX Rules:</strong> Designed the simultaneous bottom-sheet overlay, equal-weight Retake/Ignore decision model, offline vs. server split, and &lt;1.8s latency target.</li>
+                <li><strong style="color: var(--ink);">Delivery &amp; Design QA:</strong> Delivered Android specs, reviewed builds across edge-case error states, and ran Design QA through rollout.</li>
+              </ul>
+            </div>
+            <div class="md:col-span-5 studio-subtle p-4 space-y-2">
+              <div class="font-mono-cs font-semibold uppercase tracking-wider" style="color: var(--muted-soft);">What Partner Teams Owned</div>
+              <ul class="space-y-1.5 list-disc list-inside" style="color: var(--muted);">
+                <li><strong style="color: var(--ink);">ML Engineers:</strong> Training &amp; quantising the on-device quality detectors plus server-side PoP fraud classifiers.</li>
+                <li><strong style="color: var(--ink);">Android &amp; Backend Eng:</strong> Camera shutter hook, offline inference pipeline, and server audit logging schema.</li>
+                <li><strong style="color: var(--ink);">Product &amp; QC Ops:</strong> 600-rep rollout, supervisor comms, and 90-day cohort pipeline tracking.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO OBSIDIAN STAGE: Both Original Untouched Production Screens Side-by-Side -->
+        <div class="mt-7 studio-card p-5 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
-              <span class="eyebrow">System Shift · Original Production Screens</span>
+              <span class="eyebrow">Before → After · Original Production Screens</span>
               <h2 class="case-title mt-1">Moving 25+ quality checks from hours-late desktop triage to a 1.8s capture gate</h2>
             </div>
-            <span class="mono-pill">Click either screen to inspect full-size ↗</span>
+            <span class="mono-pill">Click either screen to zoom full-size ↗</span>
           </div>
 
           <div class="case-stage">
@@ -520,9 +564,9 @@
               <figure class="lg:col-span-7 m-0">
                 <div class="flex items-center justify-between mb-2.5 px-1">
                   <span class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[#F87171]">Before · Back-Office Desktop QC</span>
-                  <span class="font-mono-cs text-xs text-white/55">Hours/days later · 1,100 imgs/day</span>
+                  <span class="font-mono-cs text-xs text-white/55">Hours/days late · 1,100 imgs/day</span>
                 </div>
-                <div class="orig-desktop" data-zoom-key="orig_qc_desktop" data-zoom-cap="Before · Desktop Back-Office QC Tool (25+ manual error checkboxes → binary 'Is Usable?' output)">
+                <div class="orig-desktop" data-zoom-key="orig_qc_desktop" data-zoom-cap="Before · Original Desktop Back-Office QC Tool (25+ manual error checkboxes → binary 'Is Usable?' output)">
                   <div class="orig-desktop-bar" aria-hidden="true">
                     <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
@@ -534,7 +578,7 @@
                   </div>
                 </div>
                 <figcaption class="text-xs text-white/75 mt-3 px-1">
-                  Reviewers manually checked 25+ error boxes long after the rep left the store—ending in a single binary <em>“Is Usable?”</em> dropdown with no retake path.
+                  Analysts checked 25+ error boxes long after the rep left the store—ending in a binary <em>“Is Usable?”</em> dropdown with zero retake path.
                 </figcaption>
               </figure>
 
@@ -543,19 +587,19 @@
                 <div class="w-10 h-10 rounded-full border border-white/15 bg-white/10 text-white flex items-center justify-center text-sm font-bold rotate-90 lg:rotate-0" aria-hidden="true">→</div>
               </div>
 
-              <!-- AFTER: Original Mobile On-Device Error Sheet -->
+              <!-- AFTER: Original Mobile Error Sheet -->
               <figure class="lg:col-span-4 m-0 flex flex-col items-center">
-                <div class="w-full max-w-[274px] flex items-center justify-between mb-2.5">
+                <div class="w-full max-w-[280px] flex items-center justify-between mb-2.5">
                   <span class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[#34D399]">After · On-Device Gate</span>
                   <span class="font-mono-cs text-xs text-white/55">&lt; 1.8s</span>
                 </div>
-                <div class="orig-phone" data-zoom-key="orig_mobile_sheet" data-zoom-cap="After · On-Device Mobile Error Sheet (8 simultaneous flags over captured photo, Retake vs Ignore Error)">
+                <div class="orig-phone" data-zoom-key="orig_mobile_sheet" data-zoom-cap="After · Original On-Device Mobile Error Sheet (8 simultaneous flags over live photo, Ignore Error vs Retake Image)">
                   <div class="orig-phone-screen">
                     <img data-img="orig_mobile_sheet" alt="Mobile error sheet showing 8 quality error flags with Ignore Error and Retake Image buttons" />
                   </div>
                 </div>
-                <figcaption class="text-xs text-white/75 mt-3 text-center max-w-[274px]">
-                  All detected flags surface immediately over the captured cooler photo. <strong class="text-white">64%</strong> of flagged shots are retaken on the spot.
+                <figcaption class="text-xs text-white/75 mt-3 text-center max-w-[280px]">
+                  All detected flags surface immediately over the captured photo. <strong class="text-white">64%</strong> of flagged shots are retaken on the spot.
                 </figcaption>
               </figure>
             </div>
@@ -577,313 +621,361 @@
             <div class="text-xs mt-1 tabular" style="color: var(--muted);">Fell from ~47 / wk → ~9 / wk after rollout</div>
           </div>
           <div class="studio-card-md p-5">
-            <div class="font-mono-cs text-xs mb-1" style="color: var(--muted-soft);">Live field behavior</div>
-            <div class="metric-val" style="color: var(--accent);">64%</div>
-            <div class="text-sm font-semibold mt-1" style="color: var(--ink);">Immediate rep retake rate</div>
-            <div class="text-xs mt-1" style="color: var(--muted);">Reps voluntarily fixed flagged photos on the spot</div>
+            <div class="font-mono-cs text-xs mb-1" style="color: var(--muted-soft);">Est. annual business value</div>
+            <div class="metric-val" style="color: var(--accent);">~$1.37M</div>
+            <div class="text-xs mt-1.5 tabular" style="color: var(--muted);"><strong style="color: var(--ink);">$576K</strong> verified ops + <strong style="color: var(--ink);">$798K</strong> modeled fraud</div>
           </div>
         </div>
       </section>
 
       <!-- ============================================================ -->
-      <!-- ACT 2: THE BROKEN LOOP & RESEARCH CORPUS                     -->
+      <!-- ACT 2: RESEARCH CORPUS & VISUAL ERROR CATEGORIZATION         -->
       <!-- ============================================================ -->
       <section id="act-2" class="section-hairline py-14 sm:py-16 space-y-8">
         <div>
-          <p class="eyebrow mb-3">Act 02 &nbsp;·&nbsp; Problem Framing &amp; Research Corpus</p>
+          <p class="eyebrow mb-3">Act 02 &nbsp;·&nbsp; Research Evidence &amp; Error Categorization</p>
           <h2 class="section-title max-w-3xl">
-            18,400 rejections proved the quality gate lived at the <em>wrong end of the workflow</em>.
+            18,400 rejections proved the quality gate sat at the <em>wrong end of the workflow</em>.
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-          <div class="md:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed" style="color: var(--muted);">
-            <p>
-              Across <strong style="color: var(--ink);">600+ field reps</strong> capturing 12–18 outlets per day, a 15.2% rejection rate meant thousands of unusable cooler images every week. Because QC flagged issues hours or days later, reps had already left the store—forcing <strong style="color: var(--ink);">~320 re-visits/week</strong>, <strong style="color: var(--ink);">1,100 daily manual QC triages</strong>, and compliance gaps that cost brands contractual planogram bonuses.
-            </p>
-            <p>
-              Worse, honest mistakes (bad angle, closed door) were lumped together with <strong style="color: var(--ink);">Picture-of-Picture (PoP) fraud</strong>—reps photographing a previous visit’s printout instead of the live cooler.
-            </p>
+        <!-- Visual Breakdown Bar of the 18,400 6-Month Rejections -->
+        <div class="studio-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="eyebrow">6-Month Back-Office Rejection Dataset (~18,400 Images)</span>
+              <h3 class="font-display text-lg font-bold mt-0.5" style="color: var(--ink);">Why grouping 25+ errors into one “bad image” bucket failed</h3>
+            </div>
+            <span class="mono-pill tabular">63% of reps submitted in 9s without reviewing</span>
           </div>
 
-          <aside class="md:col-span-5 studio-card-md p-5" style="border-left: 4px solid var(--accent);">
-            <div class="eyebrow mb-1.5">Core Systems Insight</div>
-            <p class="font-display text-lg font-bold leading-snug" style="color: var(--ink); letter-spacing: -0.02em;">
-              “Moving quality detection into the rep’s hands—within 1.8 seconds of the shutter—was the only way to turn rejections into instant retakes.”
-            </p>
-            <p class="mt-2.5 text-xs leading-relaxed" style="color: var(--muted);">
-              Screen recordings showed average capture-to-submit time was just <strong style="color: var(--ink);">9 seconds</strong>—63% of reps never even glanced at their photo before submitting.
-            </p>
-          </aside>
+          <!-- Horizontal Visual Stacked Bar -->
+          <div class="space-y-2">
+            <div class="w-full h-9 rounded-xl overflow-hidden flex font-mono-cs text-xs font-semibold text-white">
+              <div class="h-full flex items-center justify-center px-2" style="width: 38%; background: #D97706;">38% Operator Errors</div>
+              <div class="h-full flex items-center justify-center px-2" style="width: 14%; background: #DC2626;">8% PoP Fraud</div>
+              <div class="h-full flex items-center justify-center px-2" style="width: 48%; background: #2563EB;">54% Environment / System Context</div>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 font-mono-cs text-xs" style="color: var(--muted-soft);">
+              <span>↑ Fixable on the spot (&lt;30s retake)</span>
+              <span>↑ 8% of volume · 100% of compliance disputes</span>
+              <span>↑ Often uncontrollable (empty shelves, lighting)</span>
+            </div>
+          </div>
+
+          <!-- 3-Lane Behavioral Prioritization & Routing Matrix -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2 text-xs">
+            <div class="studio-subtle p-4 space-y-1.5" style="border-top: 3px solid var(--amber);">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-sm" style="color: var(--ink);">Priority 1 · Operator Error</strong>
+                <span class="font-mono-cs font-semibold" style="color: var(--amber);">On-Device</span>
+              </div>
+              <div style="color: var(--muted);"><em>Examples:</em> Bad angle, blur, closed door, not enough overlap, incomplete scene.</div>
+              <div class="pt-1.5 border-t font-medium" style="border-color: var(--border); color: var(--ink);">UX Action → Surface immediately &amp; encourage 1-tap retake.</div>
+            </div>
+
+            <div class="studio-subtle p-4 space-y-1.5" style="border-top: 3px solid var(--danger);">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-sm" style="color: var(--ink);">Priority 2 · Fraud Signal</strong>
+                <span class="font-mono-cs font-semibold" style="color: var(--danger);">Server Async</span>
+              </div>
+              <div style="color: var(--muted);"><em>Examples:</em> Picture of Picture (PoP) — photographing a prior printout.</div>
+              <div class="pt-1.5 border-t font-medium" style="border-color: var(--border); color: var(--ink);">UX Action → Neutral UI flag; silently route to fraud audit queue.</div>
+            </div>
+
+            <div class="studio-subtle p-4 space-y-1.5" style="border-top: 3px solid var(--accent);">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-sm" style="color: var(--ink);">Priority 3 · Environment</strong>
+                <span class="font-mono-cs font-semibold" style="color: var(--accent);">On-Device</span>
+              </div>
+              <div style="color: var(--muted);"><em>Examples:</em> Too dark/bright, empty coolers/shelves, duplicate, body part in frame.</div>
+              <div class="pt-1.5 border-t font-medium" style="border-color: var(--border); color: var(--ink);">UX Action → Inform clearly; allow “Ignore Error” (no hard block).</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Research Corpus Table (Exact Sample Sizes!) -->
+        <!-- Compact 5-Source Research Corpus Table -->
         <div class="studio-card overflow-hidden">
-          <div class="px-6 py-4 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
-            <div>
-              <h3 class="font-display text-base sm:text-lg font-bold" style="color: var(--ink);">Research Corpus That Grounded the Architecture</h3>
-              <p class="text-xs mt-0.5" style="color: var(--muted);">Triangulating 6 months of production rejections, field observations, and cross-functional workshops</p>
-            </div>
-            <span class="mono-pill">5 evidence sources</span>
+          <div class="px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+            <h3 class="font-display text-base font-bold" style="color: var(--ink);">Research Corpus &amp; Sample Sizes</h3>
+            <span class="font-mono-cs text-xs" style="color: var(--muted-soft);">5 triangulated evidence sources</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="border-b font-mono-cs uppercase tracking-wider" style="background: var(--bg-subtle); border-color: var(--border); color: var(--muted-soft);">
-                  <th class="py-3 px-5 font-semibold">Evidence Source</th>
-                  <th class="py-3 px-5 font-semibold">Sample / Volume</th>
-                  <th class="py-3 px-5 font-semibold">What It Revealed</th>
+                  <th class="py-2.5 px-5 font-semibold">Source</th>
+                  <th class="py-2.5 px-5 font-semibold">Volume / Sample</th>
+                  <th class="py-2.5 px-5 font-semibold">Key Finding → Design Requirement</th>
                 </tr>
               </thead>
               <tbody style="color: var(--ink);">
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3 px-5 font-semibold">QC rejection dataset</td>
-                  <td class="py-3 px-5 font-mono-cs tabular" style="color: var(--accent);">~18,400 rejections (6 mo)</td>
-                  <td class="py-3 px-5" style="color: var(--muted);"><strong style="color: var(--ink);">38%</strong> were correctable Operator Errors; <strong style="color: var(--ink);">8%</strong> PoP fraud drove <strong style="color: var(--ink);">100%</strong> of compliance disputes.</td>
+                  <td class="py-2.5 px-5 font-semibold">QC rejection records</td>
+                  <td class="py-2.5 px-5 font-mono-cs tabular" style="color: var(--accent);">~18,400 (6 mo)</td>
+                  <td class="py-2.5 px-5" style="color: var(--muted);">38% were fixable Operator Errors; 8% PoP fraud drove 100% of client disputes.</td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3 px-5 font-semibold">Field rep interviews</td>
-                  <td class="py-3 px-5 font-mono-cs tabular">14 reps · 3 markets</td>
-                  <td class="py-3 px-5" style="color: var(--muted);">Reps had zero awareness of quality criteria; rejections arrived days late via supervisor call.</td>
+                  <td class="py-2.5 px-5 font-semibold">Field rep interviews</td>
+                  <td class="py-2.5 px-5 font-mono-cs tabular">14 reps · 3 markets</td>
+                  <td class="py-2.5 px-5" style="color: var(--muted);">Zero awareness of quality standards; rejections arrived days late via supervisor call.</td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3 px-5 font-semibold">Screen recordings</td>
-                  <td class="py-3 px-5 font-mono-cs tabular">31 sessions · 8 reps</td>
-                  <td class="py-3 px-5" style="color: var(--muted);">Avg capture-to-submit was <strong style="color: var(--ink);">9s</strong>; <strong style="color: var(--ink);">63%</strong> submitted without reviewing the captured photo.</td>
+                  <td class="py-2.5 px-5 font-semibold">Screen recordings</td>
+                  <td class="py-2.5 px-5 font-mono-cs tabular">31 sessions · 8 reps</td>
+                  <td class="py-2.5 px-5" style="color: var(--muted);">9s avg capture-to-submit; 63% never reviewed photos → needed an active pre-submit checkpoint.</td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3 px-5 font-semibold">QC analyst observations</td>
-                  <td class="py-3 px-5 font-mono-cs tabular">4 analyst sessions</td>
-                  <td class="py-3 px-5" style="color: var(--muted);">~45s/image manual triage ended in a single binary <em>“Is Usable?”</em> dropdown with no rep feedback path.</td>
+                  <td class="py-2.5 px-5 font-semibold">QC analyst shadowing</td>
+                  <td class="py-2.5 px-5 font-mono-cs tabular">4 sessions</td>
+                  <td class="py-2.5 px-5" style="color: var(--muted);">~45s/image triage ending in one binary “Is Usable?” field → no coaching loop back to reps.</td>
                 </tr>
                 <tr>
-                  <td class="py-3 px-5 font-semibold">Stakeholder workshops</td>
-                  <td class="py-3 px-5 font-mono-cs tabular">3 workshops · Prod/QC/CS</td>
-                  <td class="py-3 px-5" style="color: var(--muted);">Aligned all teams on <strong style="color: var(--ink);">25 named error types</strong> as the single shared taxonomy across mobile &amp; backend.</td>
+                  <td class="py-2.5 px-5 font-semibold">Stakeholder workshops</td>
+                  <td class="py-2.5 px-5 font-mono-cs tabular">3 workshops</td>
+                  <td class="py-2.5 px-5" style="color: var(--muted);">Product, QC Lead &amp; Client Success ratified 25 shared error labels across mobile &amp; desktop.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-
-        <!-- Problem Framing: Not All 25 Errors Are Equal -->
-        <div>
-          <div class="eyebrow mb-3">Behavioral Taxonomy · Not All 25 Errors Are Equal</div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div class="studio-card-md p-5 space-y-2" style="border-top: 3px solid var(--amber);">
-              <div class="flex items-center justify-between">
-                <strong class="text-sm" style="color: var(--ink);">1. Operator Error</strong>
-                <span class="mono-pill" style="background: var(--amber-soft); color: var(--amber); border-color: transparent;">~38% · Encourage Retake</span>
-              </div>
-              <p style="color: var(--muted);">Bad angle, blur, closed door, not enough overlap, incomplete scene. Honest mistakes fixable in &lt;30s if flagged on-device.</p>
-            </div>
-            <div class="studio-card-md p-5 space-y-2" style="border-top: 3px solid var(--danger);">
-              <div class="flex items-center justify-between">
-                <strong class="text-sm" style="color: var(--ink);">2. Intentional Violation</strong>
-                <span class="mono-pill" style="background: var(--danger-soft); color: var(--danger); border-color: transparent;">8% · Fraud Signal</span>
-              </div>
-              <p style="color: var(--muted);">Picture of Picture (PoP) — photographing a prior printout. Never accidental; logged server-side to fraud audit queue regardless of rep tap.</p>
-            </div>
-            <div class="studio-card-md p-5 space-y-2" style="border-top: 3px solid var(--accent);">
-              <div class="flex items-center justify-between">
-                <strong class="text-sm" style="color: var(--ink);">3. System / Environment</strong>
-                <span class="mono-pill" style="background: var(--accent-soft); color: var(--accent); border-color: transparent;">Inform, Don’t Block</span>
-              </div>
-              <p style="color: var(--muted);">Too dark/bright, empty coolers/shelves, duplicate, body part in frame. Often legitimate store conditions—must never hard-block submission.</p>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- ============================================================ -->
-      <!-- ACT 3: ARCHITECTURE & 5 UNCOLLAPSED SYSTEMS DESIGN BETS      -->
+      <!-- ACT 3: DESIGN PROCESS, WIREFRAME EVOLUTION & ARCHITECTURE    -->
       <!-- ============================================================ -->
       <section id="act-3" class="section-hairline py-14 sm:py-16 space-y-10">
         <div>
-          <p class="eyebrow mb-3">Act 03 &nbsp;·&nbsp; Architecture &amp; Systems Design Decisions</p>
+          <p class="eyebrow mb-3">Act 03 &nbsp;·&nbsp; Design Process, Wireframes &amp; System Architecture</p>
           <h2 class="section-title max-w-3xl">
-            Five deliberate bets behind one <em>sub-2-second error sheet</em>.
+            How we arrived at the final sheet: <em>3 iterations, 1 hybrid ML pipeline, and 25 shared terms</em>.
           </h2>
-          <p class="mt-3 text-sm sm:text-base max-w-2xl" style="color: var(--muted);">
-            The UI surface looked simple—a partial bottom sheet with warning flags. Every behavior behind it solved a specific field failure mode or cross-system breakdown.
-          </p>
         </div>
 
-        <!-- 6-Stage Execution Flow Strip -->
-        <div class="studio-card p-5 sm:p-6">
-          <div class="eyebrow mb-4">Quality Gate Execution Pipeline (Immediately After Android Shutter)</div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
-            <div class="studio-subtle p-3">
-              <div class="font-mono-cs font-bold" style="color: var(--accent);">01 CAPTURE</div>
-              <div class="font-semibold mt-1" style="color: var(--ink);">Shutter Fires</div>
-              <div class="mt-0.5" style="color: var(--muted);">Cooler frame captured</div>
+        <!-- 1. VISUAL ITERATION EVOLUTION: Early Low-Fi Wireframes (Cut) -> Annotated Original Final Screen -->
+        <div class="studio-card p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="eyebrow">Design Process · Error Bottom Sheet Evolution</span>
+              <h3 class="case-title mt-1">Two concepts rejected in field testing—leading to the final annotated overlay</h3>
             </div>
-            <div class="studio-subtle p-3">
-              <div class="font-mono-cs font-bold" style="color: var(--accent);">02 DETECT</div>
-              <div class="font-semibold mt-1" style="color: var(--ink);">On-Device ML</div>
-              <div class="mt-0.5 tabular" style="color: var(--muted);">Quantised inference &lt;1.8s</div>
+            <span class="mono-pill">Low-fi explorations → Production UI</span>
+          </div>
+
+          <div class="case-stage space-y-6">
+            <!-- Row 1: Two Rejected Low-Fi Wireframe Concepts -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+              <!-- Iteration 01 Wireframe -->
+              <div class="flex flex-col items-center">
+                <div class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[#F87171] mb-3">Iteration 01 · Cut in Field Testing</div>
+                <div class="lofi-wire">
+                  <div class="space-y-2">
+                    <div class="text-[11px] text-white/50 text-center">LOW-FI CONCEPT · SEQUENTIAL</div>
+                    <div class="h-32 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white/45 text-center px-3">
+                      [ Captured Cooler Photo ]
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-[#F87171]/60 bg-[#F87171]/15 p-3 space-y-2">
+                    <div class="text-[#FCA5A5] font-bold">Issue 1 of ?</div>
+                    <div class="text-white/85">⚠ Captured from Bad Angle</div>
+                    <div class="py-1.5 rounded bg-white/15 text-center text-white font-semibold">Retake to check next →</div>
+                  </div>
+                </div>
+                <p class="text-xs text-white/75 mt-3 text-center max-w-[270px]">
+                  <strong class="text-white">Why cut:</strong> Progressive one-at-a-time prompts felt like a “hidden-ball trick.” Reps fixed one issue, hit a surprise second error, and abandoned after 2 rounds.
+                </p>
+              </div>
+
+              <!-- Iteration 02 Wireframe -->
+              <div class="flex flex-col items-center">
+                <div class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[#F87171] mb-3">Iteration 02 · Cut in Field Testing</div>
+                <div class="lofi-wire">
+                  <div class="text-[11px] text-white/50 text-center">LOW-FI CONCEPT · BLOCKING MODAL</div>
+                  <div class="rounded-xl border border-white/20 bg-[#1F2937] p-3.5 space-y-2.5 my-2">
+                    <div class="text-white/70 text-[11px]">Opaque grey backdrop (Photo hidden)</div>
+                    <div class="text-white font-bold">Image Quality Failed</div>
+                    <div class="text-white/70 space-y-1 text-[11px]">
+                      <div>• Photo is Blurry</div>
+                      <div>• Too Bright</div>
+                      <div>• Empty Shelf</div>
+                    </div>
+                    <div class="py-1.5 rounded bg-[#DC2626] text-center text-white font-semibold">Must Retake (Blocked)</div>
+                  </div>
+                  <div class="text-[11px] text-white/45 text-center">No Ignore path · Generic labels</div>
+                </div>
+                <p class="text-xs text-white/75 mt-3 text-center max-w-[270px]">
+                  <strong class="text-white">Why cut:</strong> Hiding the photo made reps ask <em>“which image is this for?”</em> Hard blocks punished empty shelves, and simplified labels broke QC escalations.
+                </p>
+              </div>
             </div>
-            <div class="studio-subtle p-3">
-              <div class="font-mono-cs font-bold" style="color: var(--accent);">03 CLASSIFY</div>
-              <div class="font-semibold mt-1" style="color: var(--ink);">Flags Grouped</div>
-              <div class="mt-0.5" style="color: var(--muted);">Mapped to 25 QC terms</div>
-            </div>
-            <div class="studio-subtle p-3">
-              <div class="font-mono-cs font-bold" style="color: var(--amber);">04 INFORM</div>
-              <div class="font-semibold mt-1" style="color: var(--ink);">Bottom Sheet</div>
-              <div class="mt-0.5" style="color: var(--muted);">All flags over live photo</div>
-            </div>
-            <div class="studio-subtle p-3">
-              <div class="font-mono-cs font-bold" style="color: var(--amber);">05 DECIDE</div>
-              <div class="font-semibold mt-1" style="color: var(--ink);">Conscious Tap</div>
-              <div class="mt-0.5" style="color: var(--muted);">Retake or Ignore Error</div>
-            </div>
-            <div class="studio-subtle p-3">
-              <div class="font-mono-cs font-bold" style="color: var(--impact);">06 SUBMIT</div>
-              <div class="font-semibold mt-1" style="color: var(--ink);">Audit + Fraud Log</div>
-              <div class="mt-0.5" style="color: var(--muted);">Decision logged server-side</div>
+
+            <!-- Row 2: Final Original Production Mobile Screen + 4 Annotated Callouts -->
+            <div class="pt-6 border-t border-white/10">
+              <div class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[#34D399] mb-4 text-center">Iteration 03 · Shipped Production Design (Original Screen Annotated)</div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center max-w-4xl mx-auto">
+                <div class="lg:col-span-5 flex flex-col items-center">
+                  <div class="orig-phone" data-zoom-key="orig_mobile_sheet" data-zoom-cap="Final Shipped Production Screen · On-Device Error Bottom Sheet">
+                    <div class="orig-phone-screen">
+                      <img data-img="orig_mobile_sheet" alt="Final shipped mobile error sheet with 8 quality flags" />
+                    </div>
+                  </div>
+                  <span class="font-mono-cs text-xs text-white/55 mt-2.5">Tap original screen to zoom ↗</span>
+                </div>
+
+                <div class="lg:col-span-7 space-y-3 text-xs">
+                  <div class="p-3.5 rounded-2xl border border-white/12 bg-white/5 flex items-start gap-3">
+                    <span class="pin-num">1</span>
+                    <div>
+                      <strong class="text-white text-sm block">Captured cooler stays visible behind partial sheet</strong>
+                      <span class="text-white/75">Preserves immediate spatial context so flags like <em>“Captured from Bad Angle”</em> or <em>“Closed Door”</em> are self-evident without navigating away.</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl border border-white/12 bg-white/5 flex items-start gap-3">
+                    <span class="pin-num">2</span>
+                    <div>
+                      <strong class="text-white text-sm block">All detected flags surfaced simultaneously</strong>
+                      <span class="text-white/75">Honest, scrollable list under a neutral prompt (<em>“The image you captured has the following errors:”</em>)—zero surprise second-round rejections.</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl border border-white/12 bg-white/5 flex items-start gap-3">
+                    <span class="pin-num">3</span>
+                    <div>
+                      <strong class="text-white text-sm block">1:1 shared vocabulary with Desktop QC taxonomy</strong>
+                      <span class="text-white/75">Exact QC terms (<em>“Multiple Disconnected POS in one Scene”</em>, <em>“Not Enough Overlap”</em>) unify mobile UX, ML labels, audit logs, and supervisor coaching.</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl border border-white/12 bg-white/5 flex items-start gap-3">
+                    <span class="pin-num">4</span>
+                    <div>
+                      <strong class="text-white text-sm block">Equal-weight “Ignore Error” vs. “Retake Image”</strong>
+                      <span class="text-white/75">No hard block for legitimate empty shelves; identical visual weight prevents mindless default tapping. Every decision is logged server-side, and PoP fraud routes to audit regardless.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 5 UNCOLLAPSED SYSTEMS DESIGN DECISIONS (All Immediately Readable!) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <!-- Decision 01 -->
-          <article class="studio-card-md p-5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono-cs font-semibold" style="color: var(--accent);">Decision 01 · Completeness vs. Load</span>
-              <span class="mono-pill">Simultaneous Flags</span>
+        <!-- 2. VISUAL SYSTEM ARCHITECTURE: Complete Capture-to-Retake & Hybrid ML Swimlane -->
+        <div class="studio-card p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="eyebrow">Systems Architecture · Offline-Resilient Capture-to-Retake Journey</span>
+              <h3 class="case-title mt-1">Splitting on-device correctables (&lt;1.8s) from async server fraud detection</h3>
             </div>
-            <h3 class="font-display text-base font-bold" style="color: var(--ink);">Show all errors at once—not one-at-a-time</h3>
-            <p style="color: var(--muted);"><strong style="color: var(--danger);">Cut:</strong> Progressive one-by-one disclosure felt like a “hidden-ball trick”—reps retook once, hit a second surprise flag, and abandoned.</p>
-            <p style="color: var(--muted);"><strong style="color: var(--impact);">Shipped:</strong> Scrollable list surfacing all detected flags honestly at once with neutral framing, logging every bypassed flag if ignored.</p>
-          </article>
+            <span class="mono-pill">Works in zero-signal basements &amp; cold aisles</span>
+          </div>
 
-          <!-- Decision 02 -->
-          <article class="studio-card-md p-5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono-cs font-semibold" style="color: var(--accent);">Decision 02 · Autonomy vs. Enforcement</span>
-              <span class="mono-pill">Equal-Weight CTAs</span>
+          <!-- Lane 1: On-Device Real-Time Gate -->
+          <div class="space-y-4 text-xs">
+            <div class="studio-subtle p-4 space-y-3" style="border-left: 4px solid var(--impact);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono-cs font-bold uppercase tracking-wider" style="color: var(--impact);">Lane 1 · On-Device Android Gate (Offline-Capable · &lt;1.8s)</span>
+                <span class="font-mono-cs" style="color: var(--muted-soft);">Angle · Blur · Overlap · Completeness · Brightness</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 items-stretch">
+                <div class="p-3 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border);">
+                  <div class="font-mono-cs font-bold" style="color: var(--accent);">01 Capture</div>
+                  <div class="mt-1" style="color: var(--muted);">Rep shoots cooler frame</div>
+                </div>
+                <div class="p-3 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border);">
+                  <div class="font-mono-cs font-bold" style="color: var(--accent);">02 Quantised ML</div>
+                  <div class="mt-1" style="color: var(--muted);">Evaluates frame &lt;1.8s offline</div>
+                </div>
+                <div class="p-3 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border);">
+                  <div class="font-mono-cs font-bold" style="color: var(--amber);">03 Error Sheet</div>
+                  <div class="mt-1" style="color: var(--muted);">All flags shown over photo</div>
+                </div>
+                <div class="p-3 rounded-xl border" style="background: var(--impact-soft); border-color: var(--impact);">
+                  <div class="font-mono-cs font-bold" style="color: var(--impact);">64% Retake</div>
+                  <div class="mt-1" style="color: var(--ink);">Fixed in &lt;30s → Clean upload</div>
+                </div>
+                <div class="p-3 rounded-xl border" style="background: var(--amber-soft); border-color: var(--amber);">
+                  <div class="font-mono-cs font-bold" style="color: var(--amber);">36% Ignore</div>
+                  <div class="mt-1" style="color: var(--ink);">Edge case uploaded + flags logged</div>
+                </div>
+              </div>
             </div>
-            <h3 class="font-display text-base font-bold" style="color: var(--ink);">No hard blocks—equal-weight “Ignore” vs. “Retake”</h3>
-            <p style="color: var(--muted);"><strong style="color: var(--danger);">Cut:</strong> Mandatory hard blocks penalized reps documenting genuinely empty coolers and triggered workarounds.</p>
-            <p style="color: var(--muted);"><strong style="color: var(--impact);">Shipped:</strong> Both buttons share identical coral/red weight so reps must read before tapping. PoP fraud stays visually neutral in UI while routing straight to the server fraud queue regardless.</p>
-          </article>
 
-          <!-- Decision 03 -->
-          <article class="studio-card-md p-5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono-cs font-semibold" style="color: var(--accent);">Decision 03 · Spatial Context</span>
-              <span class="mono-pill">Partial Overlay Sheet</span>
+            <!-- Lane 2: Async Server & Back-Office QC Pipeline -->
+            <div class="studio-subtle p-4 space-y-3" style="border-left: 4px solid var(--accent);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono-cs font-bold uppercase tracking-wider" style="color: var(--accent);">Lane 2 · Async Server &amp; Back-Office QC (On Sync / Upload)</span>
+                <span class="font-mono-cs" style="color: var(--muted-soft);">Heavier PoP Fraud &amp; Scene Validation Models</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border);">
+                  <div class="font-mono-cs font-bold" style="color: var(--accent);">Audit Log Schema</div>
+                  <div class="mt-1" style="color: var(--muted);">Records exact flags shown + Retake/Ignore tap for every visit.</div>
+                </div>
+                <div class="p-3 rounded-xl border" style="background: var(--danger-soft); border-color: var(--danger);">
+                  <div class="font-mono-cs font-bold" style="color: var(--danger);">PoP Fraud Queue</div>
+                  <div class="mt-1" style="color: var(--ink);">Server PoP classifier flags printouts regardless of rep button choice.</div>
+                </div>
+                <div class="p-3 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border);">
+                  <div class="font-mono-cs font-bold" style="color: var(--impact);">Targeted QC Triage</div>
+                  <div class="mt-1" style="color: var(--muted);">Queue cut 72% (1,100 → 310/day); analysts review only true edge cases.</div>
+                </div>
+              </div>
             </div>
-            <h3 class="font-display text-base font-bold" style="color: var(--ink);">Keep the captured photo visible behind the error sheet</h3>
-            <p style="color: var(--muted);"><strong style="color: var(--danger);">Cut:</strong> Full-screen grey modals caused reps in multi-shot sequences to ask, <em>“Which image is this for?”</em></p>
-            <p style="color: var(--muted);"><strong style="color: var(--impact);">Shipped:</strong> Partial bottom sheet overlaid directly on the photo so “Captured from Bad Angle” is immediately verifiable in context.</p>
-          </article>
-
-          <!-- Decision 04 -->
-          <article class="studio-card-md p-5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono-cs font-semibold" style="color: var(--accent);">Decision 04 · Latency vs. Accuracy</span>
-              <span class="mono-pill">Offline-Resilient ML</span>
-            </div>
-            <h3 class="font-display text-base font-bold" style="color: var(--ink);">Hybrid on-device (&lt;1.8s) + async server detection</h3>
-            <p style="color: var(--muted);"><strong style="color: var(--danger);">Cut:</strong> Server-only round-trips silently failed inside basements, cold aisles, and rural stores with poor 4G.</p>
-            <p style="color: var(--muted);"><strong style="color: var(--impact);">Shipped:</strong> Quantised on-device ML catches offline correctables (angle, blur, brightness, overlap); heavier server models run async fraud/PoP &amp; scene checks on upload.</p>
-          </article>
-
-          <!-- Decision 05 (Full-Width Highlight — The Most Impactful System Decision!) -->
-          <article class="studio-card-md p-5 md:col-span-2 grid grid-cols-1 md:grid-cols-12 gap-4 items-center" style="border-left: 4px solid var(--impact);">
-            <div class="md:col-span-8 space-y-1.5">
-              <div class="font-mono-cs font-semibold" style="color: var(--impact);">Decision 05 · Highest-Leverage Systems Choice — Unified 25-Error Ontology</div>
-              <h3 class="font-display text-base sm:text-lg font-bold" style="color: var(--ink);">1:1 vocabulary alignment between mobile error sheet and back-office QC tool</h3>
-              <p style="color: var(--muted);">
-                Early builds used simplified mobile labels (<em>“Photo is Blurry”</em>) while QC analysts used technical labels (<em>“Image Blur”</em>)—breaking escalation talks and coaching. Mapping all 25 mobile labels 1:1 to the existing desktop QC taxonomy made the mobile app, ML model, audit log, and training speak one coherent language.
-              </p>
-            </div>
-            <div class="md:col-span-4 studio-subtle p-3.5 font-mono-cs text-xs space-y-1">
-              <div style="color: var(--ink);">Mobile ↔ ML ↔ QC Tool</div>
-              <div style="color: var(--muted);">• Captured from Bad Angle</div>
-              <div style="color: var(--muted);">• Not Enough Overlap</div>
-              <div style="color: var(--muted);">• Multiple Disconnected POS</div>
-              <div style="color: var(--impact);">= 1 Auditable Taxonomy</div>
-            </div>
-          </article>
+          </div>
         </div>
 
-        <!-- Compact Tabbed Before -> After Comparison (Field Rep vs QC & Ops) -->
-        <div class="studio-card p-5 sm:p-7">
+        <!-- Compact Tabbed Before -> After Stakeholder Comparison -->
+        <div class="studio-card p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
-            <div>
-              <span class="eyebrow">Workflow Transformation · Before vs. After</span>
-              <h3 class="font-display text-lg font-bold mt-0.5" style="color: var(--ink);">How the shift changed daily work for both sides</h3>
-            </div>
+            <h3 class="font-display text-lg font-bold" style="color: var(--ink);">Before vs. After Workflow Shift</h3>
             <div class="tab-strip" role="tablist">
               <button type="button" class="tab-btn active" data-wf-tab="rep">Field Sales Rep</button>
               <button type="button" class="tab-btn" data-wf-tab="qc">Back-Office QC &amp; Ops</button>
             </div>
           </div>
 
-          <div id="wf-rep" class="pt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div class="studio-subtle p-4 space-y-2" style="border-left: 3px solid var(--danger);">
+          <div id="wf-rep" class="pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="studio-subtle p-4 space-y-1.5" style="border-left: 3px solid var(--danger);">
               <div class="font-mono-cs font-semibold uppercase" style="color: var(--danger);">Before · Blind Capture</div>
-              <ul class="space-y-1.5 list-disc list-inside" style="color: var(--muted);">
-                <li>Zero feedback at capture; rep left the outlet assuming the photo passed.</li>
-                <li>Rejection arrived days later via supervisor with vague “image rejected” note.</li>
-                <li>No system-level deterrent against Picture-of-Picture fraud.</li>
-              </ul>
+              <p style="color: var(--muted);">No feedback at capture → vague rejection arrived days late via supervisor → zero deterrent against PoP fraud.</p>
             </div>
-            <div class="studio-subtle p-4 space-y-2" style="border-left: 3px solid var(--impact);">
-              <div class="font-mono-cs font-semibold uppercase" style="color: var(--impact);">After · Real-Time Loop (&lt;30s Fix)</div>
-              <ul class="space-y-1.5 list-disc list-inside" style="color: var(--ink-secondary);">
-                <li>Specific flags appear in &lt;1.8s while the cooler is still in front of the rep.</li>
-                <li>1-tap Retake fixes honest errors in under 30s—no return visit needed.</li>
-                <li>Visible quality detection deterred PoP fraud immediately on rollout.</li>
-              </ul>
+            <div class="studio-subtle p-4 space-y-1.5" style="border-left: 3px solid var(--impact);">
+              <div class="font-mono-cs font-semibold uppercase" style="color: var(--impact);">After · Instant Loop (&lt;30s Fix)</div>
+              <p style="color: var(--ink-secondary);">Specific flags surface in &lt;1.8s at the cooler → 1-tap retake avoids re-visits → visible quality gate deterred PoP from Week 1.</p>
             </div>
           </div>
 
-          <div id="wf-qc" class="pt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs hidden">
-            <div class="studio-subtle p-4 space-y-2" style="border-left: 3px solid var(--danger);">
-              <div class="font-mono-cs font-semibold uppercase" style="color: var(--danger);">Before · Reactive Manual Triage</div>
-              <ul class="space-y-1.5 list-disc list-inside" style="color: var(--muted);">
-                <li>~1,100 images/day manually checked across 25+ desktop checkboxes.</li>
-                <li>~320 quality re-visits/week scheduled with travel + overhead cost.</li>
-                <li>No audit trail of rep awareness—“didn’t know” was always plausible.</li>
-              </ul>
+          <div id="wf-qc" class="pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs hidden">
+            <div class="studio-subtle p-4 space-y-1.5" style="border-left: 3px solid var(--danger);">
+              <div class="font-mono-cs font-semibold uppercase" style="color: var(--danger);">Before · Reactive Triage</div>
+              <p style="color: var(--muted);">~1,100 manual reviews/day across 25+ checkboxes → ~320 costly re-visits/week → no audit trail of rep awareness.</p>
             </div>
-            <div class="studio-subtle p-4 space-y-2" style="border-left: 3px solid var(--impact);">
+            <div class="studio-subtle p-4 space-y-1.5" style="border-left: 3px solid var(--impact);">
               <div class="font-mono-cs font-semibold uppercase" style="color: var(--impact);">After · Targeted Edge-Case Audit</div>
-              <ul class="space-y-1.5 list-disc list-inside" style="color: var(--ink-secondary);">
-                <li>Queue dropped 72% (~310/day) to legitimate edge cases needing human review.</li>
-                <li>Every Retake / Ignore decision logged with exact flags for full auditability.</li>
-                <li>PoP flags automatically routed to server fraud audit queue.</li>
-              </ul>
+              <p style="color: var(--ink-secondary);">72% less noise (~310/day) → full flag-and-decision audit trail → PoP automatically routed to server fraud queue.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ============================================================ -->
-      <!-- ACT 4: 90-DAY VALIDATION & AUDITED ROI (DEDUPLICATED)        -->
+      <!-- ACT 4: 90-DAY PRODUCTION IMPACT & AUDITED ROI BREAKDOWN      -->
       <!-- ============================================================ -->
       <section id="act-4" class="section-hairline py-14 sm:py-16 space-y-10">
         <div>
-          <p class="eyebrow mb-3">Act 04 &nbsp;·&nbsp; 90-Day Production Validation &amp; Business Impact</p>
+          <p class="eyebrow mb-3">Act 04 &nbsp;·&nbsp; 90-Day Production Validation &amp; Business Value</p>
           <h2 class="section-title max-w-3xl">
-            64% of flagged shots were retaken on the spot—recovering <em>~$1.37M/yr</em> in value.
+            64% voluntary retake rate—delivering <em>$576K</em> in verified savings plus <em>$798K</em> in modeled fraud prevention.
           </h2>
           <p class="mt-2.5 text-sm max-w-3xl" style="color: var(--muted);">
-            Tracked over a 90-day post-launch window against the immediately preceding 90-day baseline across the same 600-rep, 4,800-outlet/week cohort.
+            Measured over 90 days post-launch against the immediately preceding 90-day baseline across the same 600-rep, 4,800-outlet/week cohort.
           </p>
         </div>
 
-        <!-- ONE Unified 90-Day Benchmark Table (Replaces 4x repeated metric grids!) -->
+        <!-- Visual 90-Day Production Telemetry Table with Progress Bars -->
         <div class="studio-card overflow-hidden">
           <div class="px-6 py-4 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
             <div>
-              <h3 class="font-display text-base sm:text-lg font-bold" style="color: var(--ink);">90-Day Pre vs. Post Production Telemetry (Same Rep &amp; Outlet Cohort)</h3>
-              <p class="text-xs mt-0.5" style="color: var(--muted);">Rejection rate stabilized after Week 6; PoP drop observed from Week 1 following rollout communication</p>
+              <h3 class="font-display text-base sm:text-lg font-bold" style="color: var(--ink);">90-Day Pre vs. Post Production Telemetry</h3>
+              <p class="text-xs mt-0.5" style="color: var(--muted);">Rejection rate stabilized after Week 6 · PoP drop observed in Week 1</p>
             </div>
             <span class="mono-pill" style="background: var(--impact-soft); color: var(--impact); border-color: transparent;">Source: Production Pipeline &amp; Audit Logs</span>
           </div>
@@ -895,85 +987,105 @@
                   <th class="py-3 px-5 font-semibold">Production Metric</th>
                   <th class="py-3 px-5 font-semibold">90d Before</th>
                   <th class="py-3 px-5 font-semibold">90d After</th>
-                  <th class="py-3 px-5 font-semibold">Delta</th>
+                  <th class="py-3 px-5 font-semibold">Visual Shift</th>
                 </tr>
               </thead>
               <tbody class="tabular" style="color: var(--ink);">
                 <tr class="border-b" style="border-color: var(--border);">
                   <td class="py-3.5 px-5 font-medium">Backend image rejection rate</td>
-                  <td class="py-3.5 px-5" style="color: var(--muted);">~15.2% of images</td>
-                  <td class="py-3.5 px-5 font-semibold">~6.1% of images</td>
-                  <td class="py-3.5 px-5 font-semibold" style="color: var(--impact);">−60% ↓</td>
+                  <td class="py-3.5 px-5" style="color: var(--muted);">~15.2%</td>
+                  <td class="py-3.5 px-5 font-semibold">~6.1%</td>
+                  <td class="py-3.5 px-5">
+                    <span class="font-semibold" style="color: var(--impact);">−60% ↓</span>
+                    <div class="w-28 h-1.5 rounded-full mt-1 overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full" style="width: 60%; background: var(--impact);"></div></div>
+                  </td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3.5 px-5 font-medium">Quality-related re-visits scheduled</td>
-                  <td class="py-3.5 px-5" style="color: var(--muted);">~320 / week</td>
-                  <td class="py-3.5 px-5 font-semibold">~68 / week</td>
-                  <td class="py-3.5 px-5 font-semibold" style="color: var(--impact);">−79% ↓</td>
+                  <td class="py-3.5 px-5 font-medium">Quality-related re-visits / week</td>
+                  <td class="py-3.5 px-5" style="color: var(--muted);">~320 / wk</td>
+                  <td class="py-3.5 px-5 font-semibold">~68 / wk</td>
+                  <td class="py-3.5 px-5">
+                    <span class="font-semibold" style="color: var(--impact);">−79% ↓</span>
+                    <div class="w-28 h-1.5 rounded-full mt-1 overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full" style="width: 79%; background: var(--impact);"></div></div>
+                  </td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3.5 px-5 font-medium">Picture-of-Picture (PoP) fraud submissions</td>
-                  <td class="py-3.5 px-5" style="color: var(--muted);">~47 / week</td>
-                  <td class="py-3.5 px-5 font-semibold">~9 / week</td>
-                  <td class="py-3.5 px-5 font-semibold" style="color: var(--impact);">−81% ↓</td>
+                  <td class="py-3.5 px-5 font-medium">PoP fraud submissions / week</td>
+                  <td class="py-3.5 px-5" style="color: var(--muted);">~47 / wk</td>
+                  <td class="py-3.5 px-5 font-semibold">~9 / wk</td>
+                  <td class="py-3.5 px-5">
+                    <span class="font-semibold" style="color: var(--impact);">−81% ↓</span>
+                    <div class="w-28 h-1.5 rounded-full mt-1 overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full" style="width: 81%; background: var(--impact);"></div></div>
+                  </td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3.5 px-5 font-medium">QC team daily manual triage volume</td>
-                  <td class="py-3.5 px-5" style="color: var(--muted);">~1,100 images / day</td>
-                  <td class="py-3.5 px-5 font-semibold">~310 images / day</td>
-                  <td class="py-3.5 px-5 font-semibold" style="color: var(--impact);">−72% ↓</td>
+                  <td class="py-3.5 px-5 font-medium">QC daily manual triage volume</td>
+                  <td class="py-3.5 px-5" style="color: var(--muted);">~1,100 / day</td>
+                  <td class="py-3.5 px-5 font-semibold">~310 / day</td>
+                  <td class="py-3.5 px-5">
+                    <span class="font-semibold" style="color: var(--impact);">−72% ↓</span>
+                    <div class="w-28 h-1.5 rounded-full mt-1 overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full" style="width: 72%; background: var(--impact);"></div></div>
+                  </td>
                 </tr>
                 <tr class="border-b" style="border-color: var(--border);">
-                  <td class="py-3.5 px-5 font-medium">Rep retake rate when error sheet shown</td>
-                  <td class="py-3.5 px-5" style="color: var(--muted);">N/A (did not exist)</td>
+                  <td class="py-3.5 px-5 font-medium">Rep retake rate when flagged</td>
+                  <td class="py-3.5 px-5" style="color: var(--muted);">N/A (new)</td>
                   <td class="py-3.5 px-5 font-semibold">64% retaken</td>
-                  <td class="py-3.5 px-5 font-semibold" style="color: var(--accent);">64% voluntary fix</td>
+                  <td class="py-3.5 px-5">
+                    <span class="font-semibold" style="color: var(--accent);">64% voluntary fix</span>
+                    <div class="w-28 h-1.5 rounded-full mt-1 overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full" style="width: 64%; background: var(--accent);"></div></div>
+                  </td>
                 </tr>
                 <tr>
-                  <td class="py-3.5 px-5 font-medium">Outlet compliance data completeness</td>
-                  <td class="py-3.5 px-5" style="color: var(--muted);">82.4% valid outlets</td>
-                  <td class="py-3.5 px-5 font-semibold">93.7% valid outlets</td>
-                  <td class="py-3.5 px-5 font-semibold" style="color: var(--impact);">+11.3 pp ↑</td>
+                  <td class="py-3.5 px-5 font-medium">Outlet compliance completeness</td>
+                  <td class="py-3.5 px-5" style="color: var(--muted);">82.4%</td>
+                  <td class="py-3.5 px-5 font-semibold">93.7%</td>
+                  <td class="py-3.5 px-5">
+                    <span class="font-semibold" style="color: var(--impact);">+11.3 pp ↑</span>
+                    <div class="w-28 h-1.5 rounded-full mt-1 overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full" style="width: 94%; background: var(--impact);"></div></div>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-          <div class="px-6 py-4 border-t text-xs leading-relaxed" style="background: var(--bg-subtle); border-color: var(--border); color: var(--muted);">
-            <strong style="color: var(--ink);">Why 64% retake was the strongest behavioral proof:</strong> Given specific, non-punitive feedback, nearly two-thirds of reps chose to fix the shot immediately rather than bypass. QC audits confirmed the remaining <strong style="color: var(--ink);">36% “Ignore Error”</strong> taps were predominantly legitimate edge cases (empty shelves, store lighting) where images were still usable.
+          <div class="px-6 py-3.5 border-t text-xs" style="background: var(--bg-subtle); border-color: var(--border); color: var(--muted);">
+            <strong style="color: var(--ink);">Behavioral proof:</strong> 64% voluntary retakes proved specific feedback beats hard blocks—while QC audits confirmed the remaining 36% “Ignore Error” taps were primarily legitimate store edge cases.
           </div>
         </div>
 
-        <!-- DARK EDITORIAL CHAPTER: Mathematically Audited Two-Tier Business Impact & ROI -->
+        <!-- DARK EDITORIAL CHAPTER: Rigorous Two-Tier ROI Breakdown (Exact QC Math $59,250 + Clear Verified vs. Modeled Split) -->
         <div class="dark-chapter p-6 sm:p-10 space-y-6">
-          <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span class="font-mono-cs text-xs uppercase tracking-[0.14em]" style="color: var(--dark-subtle);">Audited Annual Value · 600 Reps · 4,800 Outlets/wk · 250 Days</span>
+              <span class="font-mono-cs text-xs uppercase tracking-[0.14em]" style="color: var(--dark-subtle);">Financial Model · 600 Reps · 4,800 Outlets/wk · 250 Working Days</span>
               <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1.5" style="color: var(--dark-ink); letter-spacing: -0.03em;">
-                Separating direct operational savings from modeled fraud prevention
+                Estimated Annual Business Value: <span class="text-[#34D399]">$1.37M</span>
               </h3>
+              <p class="text-xs mt-1.5" style="color: var(--dark-muted);">
+                Explicitly separating <strong class="text-white">$576K verified operational savings</strong> from <strong class="text-white">$798K modeled fraud prevention</strong>.
+              </p>
             </div>
-            <div class="text-left sm:text-right">
-              <div class="font-mono-cs text-xs" style="color: var(--dark-subtle);">Verified Annual Total</div>
-              <div class="font-display text-3xl font-bold tabular text-[#34D399]">$1,374,140</div>
+            <div class="text-left sm:text-right font-mono-cs text-xs">
+              <div style="color: var(--dark-subtle);">Combined Estimate</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold tabular text-[#34D399]">$1,373,990 / yr</div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <!-- Direct Cost & Revenue -->
+            <!-- Tier 1: Verified Operational Savings ($575,990 -> ~$576K) -->
             <div class="p-5 rounded-2xl border space-y-4" style="background: var(--dark-surface-2); border-color: var(--dark-border);">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-cs font-semibold uppercase tracking-wider text-[#34D399]">Tier 1 · Direct Ops &amp; SLA Recovery</span>
-                <span class="font-display text-lg font-bold tabular text-white">$576,140 / yr</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-cs font-semibold uppercase tracking-wider text-[#34D399]">Tier 1 · Verified Operational Savings</span>
+                <span class="font-display text-lg font-bold tabular text-white">$575,990 <span class="text-xs font-normal text-white/60">(~$576K)</span></span>
               </div>
               <div class="space-y-3 tabular">
                 <div class="pb-3 border-b" style="border-color: var(--dark-border);">
                   <div class="flex justify-between font-semibold text-white"><span>Re-Visit Cost Elimination</span><span class="text-[#34D399]">$478,800</span></div>
-                  <div class="mt-0.5" style="color: var(--dark-muted);">252 re-visits/wk eliminated (320 → 68) × $38/event × 50 wks</div>
+                  <div class="mt-0.5" style="color: var(--dark-muted);">252 re-visits/wk avoided (320 → 68) × $38/event × 50 wks</div>
                 </div>
                 <div class="pb-3 border-b" style="border-color: var(--dark-border);">
-                  <div class="flex justify-between font-semibold text-white"><span>QC Labour Recovered</span><span class="text-[#34D399]">$59,400</span></div>
-                  <div class="mt-0.5" style="color: var(--dark-muted);">790 imgs/day removed × 45s = 9.9 hrs/day × $24/hr × 250d</div>
+                  <div class="flex justify-between font-semibold text-white"><span>QC Labour Recovered</span><span class="text-[#34D399]">$59,250</span></div>
+                  <div class="mt-0.5" style="color: var(--dark-muted);">790 imgs/day × 45s × 250 days = 2,468.75 hrs × $24/hr</div>
                 </div>
                 <div>
                   <div class="flex justify-between font-semibold text-white"><span>Compliance SLA Revenue Recovered</span><span class="text-[#34D399]">$37,940</span></div>
@@ -982,30 +1094,30 @@
               </div>
             </div>
 
-            <!-- Modeled Fraud Prevention -->
+            <!-- Tier 2: Modeled Fraud Prevention ($798,000 -> ~$798K) -->
             <div class="p-5 rounded-2xl border flex flex-col justify-between space-y-4" style="background: var(--dark-surface-2); border-color: var(--dark-border);">
               <div class="space-y-4">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="font-mono-cs font-semibold uppercase tracking-wider text-[#93C5FD]">Tier 2 · Modeled Fraud Prevention</span>
-                  <span class="font-display text-lg font-bold tabular text-white">$798,000 / yr</span>
+                  <span class="font-display text-lg font-bold tabular text-white">$798,000 <span class="text-xs font-normal text-white/60">(~$798K)</span></span>
                 </div>
                 <div class="p-3.5 rounded-xl font-mono-cs space-y-1.5 tabular" style="background: #070A10; border: 1px solid var(--dark-border);">
                   <div class="flex justify-between"><span style="color: var(--dark-subtle);">PoP events prevented</span><span class="text-white">38 / wk (47 → 9)</span></div>
-                  <div class="flex justify-between"><span style="color: var(--dark-subtle);">Est. loss / undetected PoP</span><span class="text-white">$420 / event</span></div>
+                  <div class="flex justify-between"><span style="color: var(--dark-subtle);">Est. loss per undetected PoP</span><span class="text-white">$420 / event</span></div>
                   <div class="flex justify-between pt-1.5 border-t font-semibold text-[#93C5FD]" style="border-color: var(--dark-border);"><span>38 × $420 × 50 wks</span><span>$798,000 / yr</span></div>
                 </div>
                 <p style="color: var(--dark-muted);">
-                  Includes modeled compliance-bonus misattribution and investigation overhead prevented across enterprise client accounts.
+                  Modeled estimate capturing prevented compliance-bonus misattribution and investigation overhead—kept separate from verified operational cost savings above.
                 </p>
               </div>
               <div class="pt-3 border-t flex items-center justify-between font-mono-cs text-xs" style="border-color: var(--dark-border);">
-                <span style="color: var(--dark-subtle);">Tier 1 ($576,140) + Tier 2 ($798,000)</span>
-                <span class="font-bold text-[#34D399]">$1,374,140 / yr</span>
+                <span style="color: var(--dark-subtle);">$575,990 verified + $798,000 modeled</span>
+                <span class="font-bold text-[#34D399]">~$1.37M est.</span>
               </div>
             </div>
           </div>
 
-          <!-- Post-Launch Operational Voices -->
+          <!-- Operational Voices -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <blockquote class="p-4 rounded-2xl border" style="background: var(--dark-surface-2); border-color: var(--dark-border);">
               <p class="text-sm leading-relaxed text-white">“Before, I never knew there was a problem until my supervisor told me a week later. Now I fix it right there. It’s actually faster.”</p>
@@ -1034,7 +1146,7 @@
               On the surface, this looked like a mobile error sheet with warning icons. In reality, it was moving a quality enforcement boundary from one end of a multi-party workflow to the other—aligning the <strong style="color: var(--ink);">back-office QC tool, mobile UX, ML taxonomy, server audit schema, and rep training</strong> to speak one language.
             </p>
             <p>
-              The highest-leverage decision wasn’t visual polish—it was reusing the existing 25-error QC taxonomy as the shared ontology across every layer. That single alignment made the entire loop debuggable, trainable, and auditable.
+              The highest-leverage decision wasn’t visual polish—it was adopting the existing 25-error QC taxonomy as the shared ontology across every layer. That single choice made the loop debuggable, trainable, and auditable end-to-end.
             </p>
           </div>
 
@@ -1050,7 +1162,7 @@
           </div>
         </div>
 
-        <!-- Real Previous / Loop-to-01 Case Study Cards -->
+        <!-- Real Previous / Loop-to-01 Navigation -->
         <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a href="https://saiadityak.github.io/uxportfolio/Case-study3.html" target="_blank" rel="noopener"
              class="studio-card-md p-6 no-underline transition-transform hover:-translate-y-0.5 block">
@@ -1080,7 +1192,7 @@
     </main>
   </div>
 
-  <!-- Full-Screen Lightbox Modal for Original Screens -->
+  <!-- Full-Screen Lightbox Modal for Original Production Screens -->
   <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="flex flex-col items-center gap-3 max-w-full">
       <div class="w-full flex items-center justify-between gap-4 text-white text-xs font-mono-cs">
