@@ -447,7 +447,7 @@
           <a href="#act-1" class="nav-pill active" data-section="act-1">01 Hook</a>
           <a href="#act-2" class="nav-pill" data-section="act-2">02 Discovery</a>
           <a href="#act-3" class="nav-pill" data-section="act-3">03 Design Bets</a>
-          <a href="#act-4" class="nav-pill" data-section="act-4">04 Prototype &amp; Impact</a>
+          <a href="#act-4" class="nav-pill" data-section="act-4">04 Walkthrough &amp; Impact</a>
           <a href="#act-5" class="nav-pill" data-section="act-5">05 Reflection</a>
         </nav>
 
@@ -1111,20 +1111,20 @@
       </section>
 
       <!-- ============================================================ -->
-      <!-- ACT 4: FULL-LENGTH ORIGINAL WALKTHROUGH + PROMPT & IMPACT    -->
+      <!-- ACT 4: FULL-LENGTH ORIGINAL SCREEN WALKTHROUGH & IMPACT      -->
       <!-- ============================================================ -->
       <section id="act-4" class="section-hairline py-14 sm:py-16 space-y-12">
         <div>
-          <p class="eyebrow mb-3">Act 04 &nbsp;·&nbsp; Interactive Walkthrough, AI Prompt &amp; Outcomes</p>
+          <p class="eyebrow mb-3">Act 04 &nbsp;·&nbsp; Redesigned Flow Walkthrough &amp; Outcomes</p>
           <h2 class="section-title max-w-3xl">
             Step through all 8 redesigned screens—and the <em>30-day post-launch lift</em>.
           </h2>
         </div>
 
-        <!-- DARK EDITORIAL CHAPTER: Full-Length 690px Phone Showing ALL 8 Original Redesigned Screens + Figma Make Prompt -->
+        <!-- DARK EDITORIAL CHAPTER: Full-Length 690px Phone Showing ALL 8 Original Redesigned Screens -->
         <div id="act-4-sandbox" class="dark-chapter p-6 sm:p-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <!-- Left column: Flow Selector + Reusable Figma Make Prompt -->
+            <!-- Left column: 8-Screen Flow Selector + Contextual Highlights -->
             <div class="lg:col-span-6 space-y-6">
               <div>
                 <span class="font-mono-cs text-xs uppercase tracking-[0.14em]" style="color: var(--dark-subtle);">Complete Redesigned Flow · 8 Original Screens</span>
@@ -1132,57 +1132,37 @@
                   Walk through the redesigned app screen by screen
                 </h3>
                 <p class="mt-3 text-sm leading-relaxed" style="color: var(--dark-muted);">
-                  Select any step below to inspect the exact redesigned screen tested with store owners, managers, and inventory staff—or use the reusable Figma Make prompt to spin up a live interactive companion prototype.
+                  Select any screen below to inspect the exact redesigned flow validated with store owners, managers, and inventory staff. Tap the phone display at any time to inspect a screen full-size.
                 </p>
               </div>
 
               <!-- 8-Screen Flow Picker Pills -->
               <div id="flow-step-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono-cs"></div>
 
+              <!-- Active Screen Note -->
               <div id="flow-step-note" class="p-4 rounded-2xl border text-xs leading-relaxed" style="background: var(--dark-surface-2); border-color: var(--dark-border); color: var(--dark-muted);"></div>
 
-              <!-- Copyable Figma Make Prompt -->
-              <div class="rounded-2xl border overflow-hidden" style="background: #070A10; border-color: var(--dark-border);">
-                <div class="px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2" style="background: var(--dark-surface-2); border-color: var(--dark-border);">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">Figma Make Prompt</span>
-                    <span class="font-mono-cs text-xs" style="color: var(--dark-subtle);">· Optional interactive build</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <button id="btn-toggle-prompt" type="button"
-                      class="font-mono-cs text-xs px-2.5 py-1 rounded-full border border-white/15 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
-                      Expand full prompt
-                    </button>
-                    <button id="btn-copy-prompt" type="button"
-                      class="font-mono-cs text-xs px-3 py-1 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-medium transition-colors cursor-pointer">
-                      Copy prompt
-                    </button>
-                  </div>
-                </div>
-                <div class="relative">
-                  <pre id="prototype-prompt-text" class="p-4 m-0 font-mono-cs text-xs leading-relaxed whitespace-pre-wrap overflow-hidden transition-all"
-                    style="color: rgba(226, 232, 240, 0.86); max-height: 200px;">Build an interactive B2B mobile app prototype (390×844 viewport, warm white-to-peach surface #FFFFFF → #FFEEDE, crimson brand accent #FF2400, compliance green #25D366, Poppins typography) for "Click and Reward", a merchandising rewards app for European convenience-store owners.
-
-Include 4 connected flows matching our redesigned IA:
-
-1. Home / Outlet Overview
-- Header showing store owner name + tappable Reward Balance ($35.00) and active period dates.
-- Live outlet search bar + scannable outlet cards with status indicators and quick access to Capture or Results.
-
-2. Guided Cooler Capture
-- Camera screen with alignment grid, live framing/lighting status cues, and a clean bottom action bar for Capture & Submit.
-
-3. Results, SKU Tab & Sub-Period Score (Fixing SUS 38)
-- Clean separation between:
-  • Last Result / Best Result visual donut gauges (SKU Availability & Cooler Compliance).
-  • SKU Checklist showing detected vs missing SKUs with direct reorder action.
-  • Sub-Period Score Ledger highlighting Current vs Last Period scores and the Guaranteed 20% Discount banner.
-
-4. Streamlined SKU Order List & Profile
-- Clean product list with quantity steppers applying the earned 20% discount, plus Profile & customizable notification settings.</pre>
-                  <div id="prompt-fade" class="pointer-events-none absolute inset-x-0 bottom-0 h-14"
-                    style="background: linear-gradient(to bottom, rgba(7, 10, 16, 0), #070A10);"></div>
-                </div>
+              <!-- What to Notice Across the Redesign (Replaces Figma Make Prompt) -->
+              <div class="space-y-2.5 pt-1">
+                <div class="font-mono-cs text-xs uppercase tracking-wider" style="color: var(--dark-subtle);">Key Fixes to Inspect</div>
+                <button type="button" data-jump-step="2"
+                  class="w-full text-left p-3.5 rounded-2xl border transition-colors cursor-pointer hover:border-[#3B82F6]"
+                  style="background: var(--dark-surface-2); border-color: var(--dark-border);">
+                  <span class="font-mono-cs text-xs text-[#93C5FD] block">03 Home · Balance &amp; Outlet-Scoped Capture</span>
+                  <span class="text-xs block mt-1" style="color: var(--dark-muted);">Eliminates the deceptive “loading” whitespace while keeping capture tied to each outlet to prevent wrong-store reward attribution.</span>
+                </button>
+                <button type="button" data-jump-step="4"
+                  class="w-full text-left p-3.5 rounded-2xl border transition-colors cursor-pointer hover:border-[#3B82F6]"
+                  style="background: var(--dark-surface-2); border-color: var(--dark-border);">
+                  <span class="font-mono-cs text-xs text-[#34D399] block">05 Results · Scrollable Score Cards (SUS 38 Fix)</span>
+                  <span class="text-xs block mt-1" style="color: var(--dark-muted);">Replaces the long confusing list with scannable Last/Best Result cards testers understood on the first go.</span>
+                </button>
+                <button type="button" data-jump-step="6"
+                  class="w-full text-left p-3.5 rounded-2xl border transition-colors cursor-pointer hover:border-[#3B82F6]"
+                  style="background: var(--dark-surface-2); border-color: var(--dark-border);">
+                  <span class="font-mono-cs text-xs text-[#93C5FD] block">07 Score · Guaranteed 20% Discount Ledger</span>
+                  <span class="text-xs block mt-1" style="color: var(--dark-muted);">Connects Current vs. Last Period scores directly to the store owner’s unlocked next-order discount.</span>
+                </button>
               </div>
             </div>
 
@@ -1484,39 +1464,10 @@ Include 4 connected flows matching our redesigned IA:
 
       prevBtn.addEventListener('click', () => { current = (current - 1 + steps.length) % steps.length; renderStep(); });
       nextBtn.addEventListener('click', () => { current = (current + 1) % steps.length; renderStep(); });
+      document.querySelectorAll('[data-jump-step]').forEach(btn => {
+        btn.addEventListener('click', () => { current = +btn.dataset.jumpStep; renderStep(); });
+      });
       renderStep();
-
-      // Prompt Expand / Copy
-      const promptEl = document.getElementById('prototype-prompt-text');
-      const fadeEl = document.getElementById('prompt-fade');
-      const toggleBtn = document.getElementById('btn-toggle-prompt');
-      const copyBtn = document.getElementById('btn-copy-prompt');
-      let expanded = false;
-
-      toggleBtn.addEventListener('click', () => {
-        expanded = !expanded;
-        promptEl.style.maxHeight = expanded ? '1600px' : '200px';
-        fadeEl.classList.toggle('hidden', expanded);
-        toggleBtn.textContent = expanded ? 'Collapse prompt' : 'Expand full prompt';
-      });
-      copyBtn.addEventListener('click', async () => {
-        const text = promptEl.textContent.trim();
-        try {
-          await navigator.clipboard.writeText(text);
-          copyBtn.textContent = 'Copied ✓';
-          setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 2000);
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(promptEl);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          document.execCommand('copy');
-          sel.removeAllRanges();
-          copyBtn.textContent = 'Copied ✓';
-          setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 2000);
-        }
-      });
     })();
 
     // 5. Fullscreen Lightbox for Inspecting Any Original Image
